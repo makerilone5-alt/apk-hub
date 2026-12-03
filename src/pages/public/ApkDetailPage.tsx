@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { BrainCircuit, ChevronDown, ChevronRight, Download, ExternalLink, Share2 } from 'lucide-react';
 import type { ApkVersion, ApkWithLatest } from '../../types';
@@ -415,28 +416,29 @@ export function ApkDetailPage() {
         )}
       </main>
 
-      {pendingDownload && apk && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="download-name-title">
+      {pendingDownload && apk && createPortal(
+        <div style={{position:'fixed',inset:0,zIndex:100000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px',background:'rgba(15,23,42,.65)',boxSizing:'border-box'}} role="dialog" aria-modal="true" aria-labelledby="download-name-title">
           <form onSubmit={(event) => {
             event.preventDefault();
             if (visitorName.trim().length < 2) { setNameError('براہِ کرم اپنا نام درج کریں۔'); return; }
             const pending = pendingDownload;
             setPendingDownload(null);
             void completeVersionDownload(pending.version, pending.source);
-          }} className="w-full max-w-md bg-surface rounded-2xl border border-border shadow-2xl p-6 flex flex-col gap-4">
+          }} style={{display:'flex',flexDirection:'column',gap:'16px',width:'min(420px, calc(100vw - 32px))',minWidth:0,maxHeight:'calc(100vh - 32px)',overflowY:'auto',boxSizing:'border-box',padding:'24px',background:'#fff',color:'#0f172a',border:'1px solid #e2e8f0',borderRadius:'16px',boxShadow:'0 24px 60px rgba(0,0,0,.28)'}}>
             <div>
-              <h2 id="download-name-title" className="font-headline text-headline-sm text-text-primary">ڈاؤن لوڈ سے پہلے اپنا نام لکھیں</h2>
-              <p className="mt-1 text-sm text-text-secondary">{apk.name} ڈاؤن لوڈ کرنے کے لیے نام درج کریں۔</p>
+              <h2 id="download-name-title" style={{fontSize:'20px',fontWeight:700,lineHeight:1.35,margin:0,color:'#0f172a'}}>ڈاؤن لوڈ سے پہلے اپنا نام لکھیں</h2>
+              <p style={{fontSize:'14px',lineHeight:1.5,margin:'8px 0 0',color:'#475569'}}>{apk.name} ڈاؤن لوڈ کرنے کے لیے نام درج کریں۔</p>
             </div>
-            <label className="text-sm font-medium text-text-primary" htmlFor="visitor-download-name">آپ کا نام</label>
-            <input id="visitor-download-name" autoFocus maxLength={80} value={visitorName} onChange={(event) => { setVisitorName(event.target.value); setNameError(''); }} placeholder="اپنا نام لکھیں" className="w-full rounded-lg border border-border bg-surface px-3 py-3 text-text-primary" />
-            {nameError && <p className="text-sm text-error">{nameError}</p>}
-            <div className="flex gap-2 justify-end">
-              <button type="button" onClick={() => setPendingDownload(null)} className="px-4 py-2 rounded-lg border border-border text-text-primary">منسوخ</button>
-              <button type="submit" className="px-4 py-2 rounded-lg bg-primary text-on-primary font-semibold">آگے بڑھیں اور ڈاؤن لوڈ کریں</button>
+            <label style={{fontSize:'14px',fontWeight:600,color:'#0f172a'}} htmlFor="visitor-download-name">آپ کا نام</label>
+            <input id="visitor-download-name" autoFocus maxLength={80} value={visitorName} onChange={(event) => { setVisitorName(event.target.value); setNameError(''); }} placeholder="اپنا نام لکھیں" style={{display:'block',width:'100%',minWidth:0,boxSizing:'border-box',padding:'12px',fontSize:'16px',color:'#0f172a',background:'#fff',border:'1px solid #cbd5e1',borderRadius:'8px'}} />
+            {nameError && <p style={{fontSize:'13px',color:'#dc2626',margin:0}}>{nameError}</p>}
+            <div style={{display:'flex',flexWrap:'wrap',gap:'8px',justifyContent:'flex-end'}}>
+              <button type="button" onClick={() => setPendingDownload(null)} style={{padding:'10px 16px',borderRadius:'8px',border:'1px solid #cbd5e1',background:'#fff',color:'#0f172a',fontSize:'14px',cursor:'pointer'}}>منسوخ</button>
+              <button type="submit" style={{padding:'10px 16px',borderRadius:'8px',border:0,background:'#2563eb',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer'}}>آگے بڑھیں اور ڈاؤن لوڈ کریں</button>
             </div>
           </form>
-        </div>
+        </div>,
+        document.body
       )}
       {apk && (
         <AiThinkingAdvisorModal
