@@ -318,6 +318,15 @@ export function AdminUploadApkPage() {
                 onFileSizeDetected={(mb) => {
                   if (!fileSizeMb) setFileSizeMb(String(mb));
                 }}
+                onFileImported={(result) => {
+                  setUploadedFileUrl(result.file_url);
+                  setUploadedStoragePath(result.storage_path);
+                  setUploadedFileName(result.file_name);
+                  setFileSizeMb(String(result.file_size_mb));
+                  setUploadError(null);
+                  setSourceTab('file');
+                  showToast('APK imported from Google Drive into website storage.', 'success');
+                }}
               />
             )}
           </section>
