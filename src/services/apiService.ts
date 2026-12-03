@@ -349,7 +349,7 @@ export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
   const controller = new AbortController();
   const promise = (async () => {
     await requireAdmin();
-    if (file.size > 500 * 1024 * 1024) throw new Error('APK exceeds the website 500 MB upload limit.');
+    if (file.size > 50 * 1024 * 1024) throw new Error('This Supabase project is on the Free plan, which allows APK files up to 50 MB. This file is ' + (file.size / (1024 * 1024)).toFixed(1) + ' MB. Use an APK under 50 MB or upgrade the Supabase project to Pro for larger APK uploads.');
     const db = client();
     const { data: sessionData, error: sessionError } = await db.auth.getSession();
     throwIfError(sessionError);
