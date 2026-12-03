@@ -180,7 +180,7 @@ export function PublicShell({
           }`}
         >
           <Home size={20} aria-hidden="true" />
-          <span>Home</span>
+          <span>Shuru</span>
         </Link>
         {showRequests && <Link
           to="/request"
