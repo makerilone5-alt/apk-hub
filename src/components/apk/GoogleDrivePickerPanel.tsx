@@ -20,6 +20,7 @@ interface GoogleDrivePickerPanelProps {
   onDriveUrlChange: (url: string) => void;
   onFileSizeDetected?: (mb: number) => void;
   onFileImported?: (result: { file_url: string; storage_path: string; file_name: string; file_size_mb: number }) => void;
+  existingStoragePath?: string | null;
 }
 
 export function GoogleDrivePickerPanel({
@@ -27,6 +28,7 @@ export function GoogleDrivePickerPanel({
   onDriveUrlChange,
   onFileSizeDetected,
   onFileImported,
+  existingStoragePath,
 }: GoogleDrivePickerPanelProps) {
   const { driveToken, driveUser, connectGoogleDrive } = useAuth();
   const [files, setFiles] = useState<DriveFileItem[]>([]);
@@ -75,7 +77,7 @@ export function GoogleDrivePickerPanel({
     setDriveError(null);
     try {
       const file = await downloadDriveApkFile(driveToken, item.id, item.name);
-      const { promise } = uploadApkFile(file, setImportProgress);
+      const { promise } = uploadApkFile(file, setImportProgress, existingStoragePath);
       const result = await promise;
       onFileImported(result);
       onDriveUrlChange('');
