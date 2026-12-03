@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04_AdminLogin_Mobile — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[884px] flex items-center justify-center bg-page-bg p-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="w-full max-w-[420px] bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-lg">
+      <div class="flex flex-col items-center text-center gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">android</span>
+          </span>
+          <span class="font-headline text-title-lg text-text-primary" data-design-text-token="title-lg">Uakasha APK Hub</span>
+          <span class="w-7 h-7 rounded-full bg-surface-container text-text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+          </span>
+        </div>
+        <div class="mt-sm">
+          <h1 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Admin Access</h1>
+          <p class="font-body text-body-sm text-text-secondary mt-1" data-design-text-token="body-sm">This area is restricted to administrators only.</p>
+        </div>
+      </div>
+
+      <div id="loginError" class="hidden flex items-center gap-sm p-3 rounded-lg bg-error-bg border border-error/30 text-error">
+        <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">Invalid credentials. Please try again.</span>
+      </div>
+
+      <form id="loginForm" class="flex flex-col gap-md">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Email</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-text-muted text-[20px] absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+            <input type="email" required value="admin@uakasha.hub" placeholder="admin@uakasha.hub" class="w-full rounded-lg border border-border bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-text-muted text-[20px] absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+            <input type="password" id="passwordInput" required value="••••••••••••" class="w-full rounded-lg border border-border bg-surface pl-10 pr-10 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <button type="button" id="togglePwd" aria-label="Toggle password visibility" class="absolute right-3 text-text-muted hover:text-text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" id="signInBtn" class="w-full mt-sm inline-flex items-center justify-center gap-sm px-5 py-3 rounded-lg bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </button>
+      </form>
+
+      <div class="text-center pt-sm border-t border-border-subtle">
+        <a href="../01-home-mobile/01_Home_Mobile.html" class="font-label text-label-sm text-text-secondary hover:text-primary">← Back to Uakasha APK Hub</a>
+      </div>
+    </main>
+  </div>
+  <script>
+    const toggle = document.getElementById('togglePwd');
+    const pwd = document.getElementById('passwordInput');
+    if (toggle && pwd) {
+      toggle.addEventListener('click', () => {
+        pwd.type = pwd.type === 'password' ? 'text' : 'password';
+      });
+    }
+    const form = document.getElementById('loginForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.location.href = '../05-admin-dashboard-mobile/05_AdminDashboard_Mobile.html';
+      });
+    }
+  </script>
+
+
+</body></html>

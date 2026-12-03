@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09_RequestsList_Desktop — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[1024px] flex bg-page-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border p-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <a href="../01-home-desktop/01_Home_Desktop.html" class="flex items-center gap-sm px-2 py-1">
+          <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+          </span>
+          <span class="font-headline text-title-md text-text-primary">Uakasha APK Hub</span>
+        </a>
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../05-admin-dashboard-desktop/05_AdminDashboard_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../06-upload-apk-desktop/06_UploadAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+            <span>Upload APK</span>
+          </a>
+          <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+            <span>Manage APKs</span>
+          </a>
+          <a href="../09-requests-list-desktop/09_RequestsList_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg bg-primary-soft text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+            <span>Requests</span>
+          </a>
+        </nav>
+      </div>
+      <a href="../04-admin-login-desktop/04_AdminLogin_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-lg text-text-primary">APK Requests</h1>
+        <button type="button" class="px-4 py-2 rounded-lg border border-error text-error hover:bg-error-bg font-label text-label-sm">Delete Selected</button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex items-center gap-sm">
+        <button type="button" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">All (8)</button>
+        <button type="button" class="px-4 py-2 rounded-full bg-surface border border-border text-text-secondary hover:text-text-primary font-label text-label-sm">New (3)</button>
+        <button type="button" class="px-4 py-2 rounded-full bg-surface border border-border text-text-secondary hover:text-text-primary font-label text-label-sm">Reviewed (5)</button>
+      </div>
+
+      <!-- Requests Table -->
+      <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-surface border border-border rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-dim border-b border-border">
+            <tr>
+              <th scope="col" class="px-4 py-3 w-10"><input type="checkbox" aria-label="Select all requests" class="rounded border-border text-primary focus:ring-primary"></th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">App Name</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Category</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Drive/Store Link</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Message</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Date</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-subtle">
+            <tr class="hover:bg-surface-dim">
+              <td class="px-4 py-3.5"><input type="checkbox" aria-label="Select Nova Launcher" class="rounded border-border text-primary focus:ring-primary"></td>
+              <td class="px-4 py-3.5 font-title text-body-sm font-semibold text-text-primary">Nova Launcher</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary">Productivity</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-primary">play.google.com/...</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary">Please add this, best launcher</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary tabular-nums">Jan 20</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm">New</span></td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:underline mr-3">Mark Reviewed</button>
+                <button type="button" class="font-label text-label-sm text-error hover:underline">Delete</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-surface-dim">
+              <td class="px-4 py-3.5"><input type="checkbox" aria-label="Select Kinemaster Pro" class="rounded border-border text-primary focus:ring-primary"></td>
+              <td class="px-4 py-3.5 font-title text-body-sm font-semibold text-text-primary">Kinemaster Pro</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary">Media</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-muted">(none)</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary">Need video editor mod</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary tabular-nums">Jan 18</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm">New</span></td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:underline mr-3">Mark Reviewed</button>
+                <button type="button" class="font-label text-label-sm text-error hover:underline">Delete</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-surface-dim">
+              <td class="px-4 py-3.5"><input type="checkbox" aria-label="Select 1.1.1.1 VPN" class="rounded border-border text-primary focus:ring-primary"></td>
+              <td class="px-4 py-3.5 font-title text-body-sm font-semibold text-text-primary">1.1.1.1 VPN</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary">Tools</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-muted">—</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-muted">—</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-text-secondary tabular-nums">Jan 15</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Reviewed</span></td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-error hover:underline">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

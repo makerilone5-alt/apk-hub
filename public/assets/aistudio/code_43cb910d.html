@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03_RequestAPK_Mobile — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[884px] flex flex-col bg-page-bg pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border px-md py-3 flex items-center justify-between">
+      <a href="../01-home-mobile/01_Home_Mobile.html" class="flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+        </span>
+        <span class="font-headline text-title-md text-text-primary" data-design-text-token="title-md">Uakasha APK Hub</span>
+      </a>
+      <button type="button" id="mobileMenuBtn" aria-label="Open menu" class="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-md py-lg">
+      <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+        <div class="mb-lg">
+          <h1 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Request an APK</h1>
+          <p class="font-body text-body-sm text-text-secondary mt-1 text-pretty" data-design-text-token="body-sm">Can&#39;t find what you&#39;re looking for? Let us know and we&#39;ll try to add it.</p>
+        </div>
+
+        <form id="requestForm" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">App Name <span class="text-error">*</span></span>
+            <input type="text" required placeholder="e.g. Nova Launcher Prime" class="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">App Category</span>
+            <select class="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="Social">Social</option>
+              <option value="Media">Media</option>
+              <option value="Games">Games</option>
+              <option value="Productivity" selected>Productivity</option>
+              <option value="Tools">Tools</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Play Store / App Store Link <span class="text-text-muted font-normal">(Optional)</span></span>
+            <input type="url" placeholder="https://play.google.com/store/apps/..." class="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Your Message / Notes <span class="text-text-muted font-normal">(Optional)</span></span>
+            <textarea rows="3" maxlength="300" placeholder="Any specific version or notes..." class="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+            <span class="font-label text-label-sm text-text-muted text-right">Max 300 characters</span>
+          </label>
+
+          <button type="submit" class="w-full mt-sm inline-flex items-center justify-center gap-sm px-5 py-3 rounded-lg bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Send Request</span>
+          </button>
+        </form>
+
+        <div id="requestSuccess" class="hidden py-xl text-center flex flex-col items-center gap-sm">
+          <div class="w-12 h-12 rounded-full bg-success-bg text-accent-dark flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+          </div>
+          <h2 class="font-title text-title-md text-text-primary">Request sent! We&#39;ll review it soon.</h2>
+          <button type="button" id="resetFormBtn" class="mt-sm px-4 py-2 rounded-lg border border-border text-text-primary font-label text-label-sm">Send Another Request</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border grid grid-cols-2">
+      <a href="../01-home-mobile/01_Home_Mobile.html" class="flex flex-col items-center justify-center py-2.5 text-text-secondary hover:text-text-primary font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../03-request-apk-mobile/03_RequestAPK_Mobile.html" class="flex flex-col items-center justify-center py-2.5 text-primary font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_box</span>
+        <span data-design-text-token="label-sm">Request APK</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    const form = document.getElementById('requestForm');
+    const success = document.getElementById('requestSuccess');
+    const resetBtn = document.getElementById('resetFormBtn');
+    if (form && success) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+      });
+    }
+    if (resetBtn && form && success) {
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        success.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    }
+  </script>
+
+
+</body></html>

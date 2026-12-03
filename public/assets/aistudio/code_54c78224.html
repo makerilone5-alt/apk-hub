@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07_EditAPK_Desktop — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[1024px] flex bg-page-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border p-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <a href="../01-home-desktop/01_Home_Desktop.html" class="flex items-center gap-sm px-2 py-1">
+          <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+          </span>
+          <span class="font-headline text-title-md text-text-primary">Uakasha APK Hub</span>
+        </a>
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../05-admin-dashboard-desktop/05_AdminDashboard_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../06-upload-apk-desktop/06_UploadAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+            <span>Upload APK</span>
+          </a>
+          <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg bg-primary-soft text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+            <span>Manage APKs</span>
+          </a>
+          <a href="../09-requests-list-desktop/09_RequestsList_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+            <span>Requests</span>
+          </a>
+        </nav>
+      </div>
+      <a href="../04-admin-login-desktop/04_AdminLogin_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl">
+      <div class="max-w-4xl flex flex-col gap-lg">
+        <div>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm text-text-secondary mb-2">
+            <a href="../05-admin-dashboard-desktop/05_AdminDashboard_Desktop.html" class="hover:text-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <span>Manage APKs</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <span class="text-text-primary font-medium">Edit</span>
+          </nav>
+          <div class="flex items-center justify-between">
+            <h1 class="font-headline text-headline-lg text-text-primary">Edit APK — YouTube Vanced</h1>
+            <div class="flex items-center gap-sm">
+              <a href="../08-version-history-desktop/08_VersionHistory_Desktop.html" class="px-4 py-2.5 rounded-lg border border-border bg-surface hover:bg-surface-dim text-text-primary font-label text-label-lg">Manage Versions</a>
+              <button type="button" class="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg">Update APK</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current File & Replace -->
+        <section class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-md">
+          <div class="p-md rounded-lg bg-primary-soft border border-primary/20 flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">inventory_2</span>
+              <span class="font-body text-body-sm text-text-primary">Current file: <span class="font-mono font-medium">youtube_vanced_18.9.2.apk</span> — 48 MB — uploaded Jan 15, 2025</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-text-primary">Replace APK File</span>
+            <div class="inline-flex p-1 rounded-lg bg-surface-container">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-surface text-primary font-label text-label-sm shadow-sm">Upload File (Supabase)</button>
+              <button type="button" class="px-3.5 py-1.5 rounded-md text-text-secondary font-label text-label-sm">Google Drive Link</button>
+            </div>
+          </div>
+
+          <div class="border-2 border-dashed border-border hover:border-primary rounded-xl p-lg text-center bg-surface-dim cursor-pointer">
+            <span class="material-symbols-outlined text-primary text-[32px]" aria-hidden="true">cloud_upload</span>
+            <p class="font-title text-body-sm font-semibold text-text-primary mt-1">Drag replacement .apk here or click to browse</p>
+          </div>
+        </section>
+
+        <!-- Pre-filled Metadata -->
+        <section class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)] grid grid-cols-1 md:grid-cols-2 gap-md">
+          <div class="md:col-span-2 flex items-center justify-between pb-md border-b border-border-subtle">
+            <div class="flex items-center gap-md">
+              <div class="w-16 h-16 rounded-xl bg-error-bg border border-border flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-error text-[32px]" aria-hidden="true">play_circle</span>
+              </div>
+              <div>
+                <span class="block font-title text-title-md text-text-primary">YouTube Vanced</span>
+                <span class="font-body text-body-sm text-text-secondary">App icon preview (512×512px)</span>
+              </div>
+            </div>
+            <button type="button" class="px-4 py-2 rounded-lg border border-border bg-surface hover:bg-surface-dim font-label text-label-sm text-text-primary">Change Icon</button>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">App Name</span>
+            <input type="text" value="YouTube Vanced" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">App Category</span>
+            <select class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option selected>Media</option>
+              <option>Social</option>
+              <option>Games</option>
+              <option>Productivity</option>
+              <option>Tools</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">Version Number</span>
+            <input type="text" value="v18.9.2" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-mono text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">File Size</span>
+            <input type="text" value="48 MB" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">Short Description</span>
+            <textarea rows="2" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">Ad-free video streaming with SponsorBlock, AMOLED dark theme, and background play.</textarea>
+          </label>
+          <div class="md:col-span-2 flex items-center justify-between pt-md border-t border-border-subtle">
+            <span class="font-label text-label-lg text-text-primary">Status: Published</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded border-border text-primary focus:ring-primary">
+          </div>
+        </section>
+
+        <!-- Danger Zone -->
+        <section class="bg-surface border border-error rounded-xl p-lg flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-error">Danger Zone</h2>
+            <p class="font-body text-body-sm text-text-secondary">Permanently delete this APK and all its versions from Uakasha APK Hub.</p>
+          </div>
+          <button type="button" id="deleteOpenBtn" class="px-5 py-2.5 rounded-lg border border-error text-error hover:bg-error-bg font-label text-label-lg shrink-0">Delete this APK</button>
+        </section>
+      </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-md bg-text-primary/50">
+      <div class="w-full max-w-md bg-surface rounded-2xl p-lg shadow-xl flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-text-primary">Delete YouTube Vanced?</h2>
+        <p class="font-body text-body-sm text-text-secondary">Are you sure? This will permanently delete the APK and all its versions. Type <span class="font-mono font-semibold text-error">DELETE</span> to confirm.</p>
+        <input type="text" placeholder="Type DELETE" class="w-full rounded-lg border border-border px-4 py-2.5 font-mono text-body-sm">
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button type="button" id="deleteCancelBtn" class="px-4 py-2.5 rounded-lg border border-border font-label text-label-lg text-text-primary">Cancel</button>
+          <button type="button" class="px-5 py-2.5 rounded-lg bg-error text-on-primary font-label text-label-lg">Permanently Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const openBtn = document.getElementById('deleteOpenBtn');
+    const modal = document.getElementById('deleteModal');
+    const cancelBtn = document.getElementById('deleteCancelBtn');
+    if (openBtn && modal) openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+    if (cancelBtn && modal) cancelBtn.addEventListener('click', () => modal.classList.add('hidden'));
+  </script>
+
+
+</body></html>

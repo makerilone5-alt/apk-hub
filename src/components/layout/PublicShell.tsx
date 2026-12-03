@@ -1,0 +1,177 @@
+import { useState, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Home, Menu, PlusSquare, Smartphone, X } from 'lucide-react';
+
+interface PublicShellProps {
+  children: ReactNode;
+  hideDesktopFooter?: boolean;
+  mobileHeaderTitle?: string;
+  mobileBackTo?: string;
+  mobileRightAction?: ReactNode;
+}
+
+export function PublicShell({
+  children,
+  hideDesktopFooter = false,
+  mobileHeaderTitle,
+  mobileBackTo,
+  mobileRightAction,
+}: PublicShellProps) {
+  const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isHome = location.pathname === '/' || location.pathname.startsWith('/apk/');
+  const isRequest = location.pathname === '/request';
+
+  return (
+    <div className="min-h-screen flex flex-col bg-page-bg pb-16 md:pb-0">
+      {/* Desktop Top Navbar */}
+      <header className="hidden md:block sticky top-0 z-30 bg-surface border-b border-border">
+        <div className="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-sm">
+            <span className="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <Smartphone size={20} aria-hidden="true" />
+            </span>
+            <span className="font-headline text-headline-sm text-text-primary">
+              Uakasha APK Hub
+            </span>
+          </Link>
+          <nav aria-label="Main navigation" className="flex items-center gap-lg">
+            <Link
+              to="/"
+              className={`font-label text-label-lg transition-colors duration-state-change ${
+                isHome ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              Home
+            </Link>
+            <Link
+              to="/request"
+              className={`font-label text-label-lg transition-colors duration-state-change ${
+                isRequest ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              Request APK
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile Top Bar */}
+      <header className="md:hidden sticky top-0 z-30 bg-surface border-b border-border px-md py-3 flex items-center justify-between gap-sm">
+        {mobileBackTo ? (
+          <Link
+            to={mobileBackTo}
+            className="flex items-center gap-sm text-text-primary hover:text-primary min-w-0"
+          >
+            <span aria-hidden="true" className="text-lg font-semibold leading-none">
+              ←
+            </span>
+            <span className="font-headline text-title-md truncate">
+              {mobileHeaderTitle || 'Back'}
+            </span>
+          </Link>
+        ) : (
+          <Link to="/" className="flex items-center gap-sm min-w-0">
+            <span className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <Smartphone size={18} aria-hidden="true" />
+            </span>
+            <span className="font-headline text-title-md text-text-primary truncate">
+              Uakasha APK Hub
+            </span>
+          </Link>
+        )}
+
+        {mobileRightAction ? (
+          mobileRightAction
+        ) : (
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+            className="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary cursor-pointer shrink-0"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        )}
+      </header>
+
+      {/* Mobile Slide-down Menu */}
+      {mobileMenuOpen && !mobileBackTo && (
+        <div className="md:hidden bg-surface border-b border-border px-md py-3 space-y-2 z-20">
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block px-3 py-2 rounded-lg font-label text-label-lg ${
+              isHome ? 'bg-primary-soft text-primary' : 'text-text-secondary hover:bg-surface-dim'
+            }`}
+          >
+            Home
+          </Link>
+          <Link
+            to="/request"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block px-3 py-2 rounded-lg font-label text-label-lg ${
+              isRequest
+                ? 'bg-primary-soft text-primary'
+                : 'text-text-secondary hover:bg-surface-dim'
+            }`}
+          >
+            Request APK
+          </Link>
+          <Link
+            to="/admin/login"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-lg text-text-secondary hover:bg-surface-dim font-label text-label-lg"
+          >
+            Admin Login
+          </Link>
+        </div>
+      )}
+
+      {/* Page Body */}
+      <div className="flex-1 flex flex-col">{children}</div>
+
+      {/* Desktop Footer */}
+      {!hideDesktopFooter && (
+        <footer className="hidden md:block bg-surface border-t border-border py-lg px-xl">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <p className="font-body text-body-sm text-text-secondary">© 2025 Uakasha APK Hub</p>
+            <Link
+              to="/admin/login"
+              className="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change"
+            >
+              Admin Login
+            </Link>
+          </div>
+        </footer>
+      )}
+
+      {/* Mobile Fixed Bottom Navigation */}
+      <nav
+        aria-label="Primary mobile navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border grid grid-cols-2"
+      >
+        <Link
+          to="/"
+          className={`flex flex-col items-center justify-center py-2.5 font-label text-label-sm gap-0.5 ${
+            isHome ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+          }`}
+        >
+          <Home size={20} aria-hidden="true" />
+          <span>Home</span>
+        </Link>
+        <Link
+          to="/request"
+          className={`flex flex-col items-center justify-center py-2.5 font-label text-label-sm gap-0.5 ${
+            isRequest ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+          }`}
+        >
+          <PlusSquare size={20} aria-hidden="true" />
+          <span>Request APK</span>
+        </Link>
+      </nav>
+    </div>
+  );
+}

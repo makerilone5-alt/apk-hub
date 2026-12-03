@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06_UploadAPK_Desktop — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[1024px] flex bg-page-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border p-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <a href="../01-home-desktop/01_Home_Desktop.html" class="flex items-center gap-sm px-2 py-1">
+          <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+          </span>
+          <span class="font-headline text-title-md text-text-primary">Uakasha APK Hub</span>
+        </a>
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../05-admin-dashboard-desktop/05_AdminDashboard_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../06-upload-apk-desktop/06_UploadAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg bg-primary-soft text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+            <span>Upload APK</span>
+          </a>
+          <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+            <span>Manage APKs</span>
+          </a>
+          <a href="../09-requests-list-desktop/09_RequestsList_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+            <span>Requests</span>
+          </a>
+        </nav>
+      </div>
+      <a href="../04-admin-login-desktop/04_AdminLogin_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl">
+      <div class="max-w-4xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-lg text-text-primary">Upload New APK</h1>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="px-4 py-2.5 rounded-lg border border-border bg-surface hover:bg-surface-dim text-text-primary font-label text-label-lg">Save as Draft</button>
+            <button type="button" class="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg">Save &amp; Publish</button>
+          </div>
+        </div>
+
+        <!-- Upload Source Card -->
+        <section class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-md">
+          <div class="inline-flex p-1 rounded-lg bg-surface-container self-start">
+            <button type="button" id="tabFileBtn" class="px-4 py-2 rounded-md bg-surface text-primary font-label text-label-sm shadow-sm">Upload File (Supabase)</button>
+            <button type="button" id="tabDriveBtn" class="px-4 py-2 rounded-md text-text-secondary font-label text-label-sm">Google Drive Link</button>
+          </div>
+
+          <div id="tabFilePanel" class="flex flex-col gap-md">
+            <div class="border-2 border-dashed border-border hover:border-primary rounded-xl p-xl text-center bg-surface-dim flex flex-col items-center gap-sm cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-primary text-[40px]" aria-hidden="true">cloud_upload</span>
+              <p class="font-title text-title-md text-text-primary">Drag APK file here or click to browse</p>
+              <p class="font-body text-body-sm text-text-secondary">Accepts .apk only · Up to 500 MB</p>
+            </div>
+            <div class="p-md rounded-lg bg-surface-dim border border-border flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm min-w-0 flex-1">
+                <span class="material-symbols-outlined text-accent-dark text-[22px]" aria-hidden="true">check_circle</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between text-body-sm mb-1">
+                    <span class="font-mono text-text-primary">youtube_vanced_18.9.2.apk</span>
+                    <span class="text-text-secondary tabular-nums">48 MB · 100%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full w-full bg-accent-dark rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="text-text-secondary hover:text-error font-label text-label-sm">Remove</button>
+            </div>
+          </div>
+
+          <div id="tabDrivePanel" class="hidden flex flex-col gap-sm">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-text-primary">Paste Google Drive link here</span>
+              <input type="url" placeholder="https://drive.google.com/file/d/..." class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <span class="font-body text-label-sm text-text-secondary">Make sure the file is set to &#39;Anyone with the link can view&#39;</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Metadata Card -->
+        <section class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)] grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">App Name <span class="text-error">*</span></span>
+            <input type="text" required placeholder="e.g. YouTube Vanced" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">App Category</span>
+            <select class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option>Media</option>
+              <option>Social</option>
+              <option>Games</option>
+              <option>Productivity</option>
+              <option>Tools</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">Version Number</span>
+            <input type="text" placeholder="v2.1.4" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-mono text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">File Size</span>
+            <input type="text" placeholder="48 MB (auto-detected)" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">Short Description</span>
+            <textarea rows="2" maxlength="200" placeholder="Concise summary for listing cards (max 200 chars)" class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-text-primary">What&#39;s New / Changelog</span>
+            <textarea rows="3" placeholder="Release notes for this version..." class="w-full rounded-lg border border-border bg-surface px-4 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+          </label>
+          <div class="md:col-span-2 flex items-center justify-between pt-md border-t border-border-subtle">
+            <div class="flex items-center gap-md">
+              <div class="w-12 h-12 rounded-xl bg-surface-container border border-border flex items-center justify-center text-text-muted">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">image</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-lg text-text-primary">App Icon</span>
+                <span class="font-body text-label-sm text-text-secondary">Square PNG/JPG, max 512×512px</span>
+              </div>
+            </div>
+            <button type="button" class="px-4 py-2 rounded-lg border border-border bg-surface hover:bg-surface-dim font-label text-label-sm text-text-primary">Upload Icon</button>
+          </div>
+          <div class="md:col-span-2 flex items-center justify-between pt-md border-t border-border-subtle">
+            <div>
+              <span class="block font-label text-label-lg text-text-primary">Status</span>
+              <span class="font-body text-label-sm text-text-secondary">Toggle between Published and Draft</span>
+            </div>
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" checked class="w-5 h-5 rounded border-border text-primary focus:ring-primary">
+              <span class="font-label text-label-lg text-text-primary">Published</span>
+            </label>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    const fBtn = document.getElementById('tabFileBtn');
+    const dBtn = document.getElementById('tabDriveBtn');
+    const fPanel = document.getElementById('tabFilePanel');
+    const dPanel = document.getElementById('tabDrivePanel');
+    if (fBtn && dBtn && fPanel && dPanel) {
+      fBtn.addEventListener('click', () => {
+        fPanel.classList.remove('hidden'); dPanel.classList.add('hidden');
+        fBtn.classList.add('bg-surface', 'text-primary', 'shadow-sm'); fBtn.classList.remove('text-text-secondary');
+        dBtn.classList.remove('bg-surface', 'text-primary', 'shadow-sm'); dBtn.classList.add('text-text-secondary');
+      });
+      dBtn.addEventListener('click', () => {
+        dPanel.classList.remove('hidden'); fPanel.classList.add('hidden');
+        dBtn.classList.add('bg-surface', 'text-primary', 'shadow-sm'); dBtn.classList.remove('text-text-secondary');
+        fBtn.classList.remove('bg-surface', 'text-primary', 'shadow-sm'); fBtn.classList.add('text-text-secondary');
+      });
+    }
+  </script>
+
+
+</body></html>

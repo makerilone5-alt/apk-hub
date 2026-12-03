@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05_AdminDashboard_Mobile — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[884px] flex flex-col bg-page-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border px-md py-3 flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <button type="button" id="drawerOpenBtn" aria-label="Open admin menu" class="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <span class="font-headline text-title-md text-text-primary" data-design-text-token="title-md">Uakasha Admin</span>
+      </div>
+      <a href="../06-upload-apk-mobile/06_UploadAPK_Mobile.html" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm">+ Upload</a>
+    </header>
+
+    <!-- Slide-out Drawer -->
+    <div id="adminDrawer" class="hidden fixed inset-0 z-50 flex">
+      <div id="drawerBackdrop" class="fixed inset-0 bg-text-primary/40"></div>
+      <aside class="relative w-64 max-w-[80vw] min-h-[884px] bg-surface border-r border-border p-md flex flex-col justify-between z-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+              </span>
+              <span class="font-headline text-title-md text-text-primary">Uakasha APK Hub</span>
+            </div>
+            <button type="button" id="drawerCloseBtn" aria-label="Close menu" class="text-text-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-xs">
+            <a href="../05-admin-dashboard-mobile/05_AdminDashboard_Mobile.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg bg-primary-soft text-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../06-upload-apk-mobile/06_UploadAPK_Mobile.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+              <span>Upload APK</span>
+            </a>
+            <a href="../07-edit-apk-mobile/07_EditAPK_Mobile.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+              <span>Manage APKs</span>
+            </a>
+            <a href="../09-requests-list-mobile/09_RequestsList_Mobile.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+              <span>Requests</span>
+            </a>
+          </nav>
+        </div>
+        <a href="../04-admin-login-mobile/04_AdminLogin_Mobile.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </aside>
+    </div>
+
+    <main class="flex-1 px-md py-lg flex flex-col gap-lg">
+      <h1 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Dashboard</h1>
+
+      <!-- 2x2 Stats Grid -->
+      <section class="grid grid-cols-2 gap-sm" aria-label="Overview metrics">
+        <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="block font-label text-label-sm text-text-secondary">Total APKs</span>
+          <span class="font-headline text-headline-md text-text-primary tabular-nums mt-1 block">5</span>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="block font-label text-label-sm text-text-secondary">Total Downloads</span>
+          <span class="font-headline text-headline-md text-text-primary tabular-nums mt-1 block">9,812</span>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="block font-label text-label-sm text-text-secondary">Pending Requests</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums mt-1 block">3</span>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="block font-label text-label-sm text-text-secondary">Storage Used</span>
+          <span class="font-title text-title-md text-text-primary tabular-nums mt-1 block">268 MB <span class="text-label-sm text-text-muted font-normal">/ 1 GB</span></span>
+        </div>
+      </section>
+
+      <!-- Recent APKs Cards -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-text-primary">Recent APKs</h2>
+          <a href="../06-upload-apk-mobile/06_UploadAPK_Mobile.html" class="font-label text-label-sm text-primary">+ Add New</a>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-error-bg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-error text-[22px]" aria-hidden="true">play_circle</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-title text-body-sm font-semibold text-text-primary">YouTube Vanced</p>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">v18.9.2 · 3,412</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-success-bg text-accent-dark font-label text-label-sm">Published</span>
+            <a href="../07-edit-apk-mobile/07_EditAPK_Mobile.html" aria-label="Edit YouTube Vanced" class="p-1.5 text-text-secondary hover:text-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-success-bg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-accent-dark text-[22px]" aria-hidden="true">chat</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-title text-body-sm font-semibold text-text-primary">GBWhatsApp</p>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">v9.65 · 2,140</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-success-bg text-accent-dark font-label text-label-sm">Published</span>
+            <a href="../07-edit-apk-mobile/07_EditAPK_Mobile.html" aria-label="Edit GBWhatsApp" class="p-1.5 text-text-secondary hover:text-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-warning-bg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-warning text-[22px]" aria-hidden="true">photo_filter</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-title text-body-sm font-semibold text-text-primary">Snapseed Pro</p>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">v2.21 · 650</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Draft</span>
+            <a href="../07-edit-apk-mobile/07_EditAPK_Mobile.html" aria-label="Edit Snapseed Pro" class="p-1.5 text-text-secondary hover:text-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Requests -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-text-primary">Recent Requests</h2>
+          <a href="../09-requests-list-mobile/09_RequestsList_Mobile.html" class="font-label text-label-sm text-primary">View All</a>
+        </div>
+        <div class="bg-surface border border-border rounded-xl divide-y divide-border-subtle shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <div class="p-md flex items-center justify-between">
+            <div>
+              <p class="font-title text-body-sm font-semibold text-text-primary">Nova Launcher</p>
+              <p class="font-body text-label-sm text-text-secondary">Jan 20, 2025</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm">New</span>
+          </div>
+          <div class="p-md flex items-center justify-between">
+            <div>
+              <p class="font-title text-body-sm font-semibold text-text-primary">Kinemaster Pro</p>
+              <p class="font-body text-label-sm text-text-secondary">Jan 18, 2025</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm">New</span>
+          </div>
+          <div class="p-md flex items-center justify-between">
+            <div>
+              <p class="font-title text-body-sm font-semibold text-text-primary">1.1.1.1 VPN</p>
+              <p class="font-body text-label-sm text-text-secondary">Jan 15, 2025</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Reviewed</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const drawer = document.getElementById('adminDrawer');
+    const openBtn = document.getElementById('drawerOpenBtn');
+    const closeBtn = document.getElementById('drawerCloseBtn');
+    const backdrop = document.getElementById('drawerBackdrop');
+    if (drawer && openBtn) openBtn.addEventListener('click', () => drawer.classList.remove('hidden'));
+    if (drawer && closeBtn) closeBtn.addEventListener('click', () => drawer.classList.add('hidden'));
+    if (drawer && backdrop) backdrop.addEventListener('click', () => drawer.classList.add('hidden'));
+  </script>
+
+
+</body></html>

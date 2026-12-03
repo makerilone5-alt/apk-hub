@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05_AdminDashboard_Desktop — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[1024px] flex bg-page-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border p-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <a href="../01-home-desktop/01_Home_Desktop.html" class="flex items-center gap-sm px-2 py-1">
+          <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+          </span>
+          <span class="font-headline text-title-md text-text-primary" data-design-text-token="title-md">Uakasha APK Hub</span>
+        </a>
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../05-admin-dashboard-desktop/05_AdminDashboard_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg bg-primary-soft text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../06-upload-apk-desktop/06_UploadAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+            <span>Upload APK</span>
+          </a>
+          <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+            <span>Manage APKs</span>
+          </a>
+          <a href="../09-requests-list-desktop/09_RequestsList_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dim hover:text-text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+            <span>Requests</span>
+          </a>
+        </nav>
+      </div>
+      <a href="../04-admin-login-desktop/04_AdminLogin_Desktop.html" class="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl flex flex-col gap-xl">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">Dashboard</h1>
+        <a href="../06-upload-apk-desktop/06_UploadAPK_Desktop.html" class="inline-flex items-center gap-sm px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Upload APK</span>
+        </a>
+      </div>
+
+      <!-- 4 Stat Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md" aria-label="Overview stats">
+        <article class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="font-label text-label-sm text-text-secondary">Total APKs</span>
+          <p class="font-headline text-headline-lg text-text-primary tabular-nums mt-1">5</p>
+        </article>
+        <article class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="font-label text-label-sm text-text-secondary">Total Downloads</span>
+          <p class="font-headline text-headline-lg text-text-primary tabular-nums mt-1">9,812</p>
+        </article>
+        <article class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="font-label text-label-sm text-text-secondary">Pending Requests</span>
+          <p class="font-headline text-headline-lg text-primary tabular-nums mt-1">3</p>
+        </article>
+        <article class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <span class="font-label text-label-sm text-text-secondary">Storage Used</span>
+          <p class="font-headline text-headline-md text-text-primary tabular-nums mt-1">268 MB <span class="font-body text-body-sm text-text-muted">/ 1 GB</span></p>
+        </article>
+      </section>
+
+      <!-- Recent APKs Table -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-text-primary">Recent APKs</h2>
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-dim border-b border-border">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Icon</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Name</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Version</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Downloads</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle">
+              <tr class="hover:bg-surface-dim">
+                <td class="px-4 py-3"><div class="w-9 h-9 rounded-lg bg-error-bg flex items-center justify-center"><span class="material-symbols-outlined text-error text-[20px]" aria-hidden="true">play_circle</span></div></td>
+                <td class="px-4 py-3 font-title text-body-sm font-semibold text-text-primary">YouTube Vanced</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary">v18.9.2</td>
+                <td class="px-4 py-3 font-body text-body-sm text-text-primary tabular-nums">3,412</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-bg text-accent-dark font-label text-label-sm">Published</span></td>
+                <td class="px-4 py-3 text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" aria-label="Edit YouTube Vanced" class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-primary-soft"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                    <button type="button" aria-label="Delete YouTube Vanced" class="p-1.5 rounded-lg text-text-secondary hover:text-error hover:bg-error-bg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-dim">
+                <td class="px-4 py-3"><div class="w-9 h-9 rounded-lg bg-success-bg flex items-center justify-center"><span class="material-symbols-outlined text-accent-dark text-[20px]" aria-hidden="true">chat</span></div></td>
+                <td class="px-4 py-3 font-title text-body-sm font-semibold text-text-primary">GBWhatsApp</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary">v9.65</td>
+                <td class="px-4 py-3 font-body text-body-sm text-text-primary tabular-nums">2,140</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-bg text-accent-dark font-label text-label-sm">Published</span></td>
+                <td class="px-4 py-3 text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" aria-label="Edit GBWhatsApp" class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-primary-soft"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                    <button type="button" aria-label="Delete GBWhatsApp" class="p-1.5 rounded-lg text-text-secondary hover:text-error hover:bg-error-bg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-dim">
+                <td class="px-4 py-3"><div class="w-9 h-9 rounded-lg bg-success-bg flex items-center justify-center"><span class="material-symbols-outlined text-accent-dark text-[20px]" aria-hidden="true">music_note</span></div></td>
+                <td class="px-4 py-3 font-title text-body-sm font-semibold text-text-primary">Spotify Premium Mod</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary">v8.8.0</td>
+                <td class="px-4 py-3 font-body text-body-sm text-text-primary tabular-nums">1,830</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-bg text-accent-dark font-label text-label-sm">Published</span></td>
+                <td class="px-4 py-3 text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" aria-label="Edit Spotify Premium Mod" class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-primary-soft"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                    <button type="button" aria-label="Delete Spotify Premium Mod" class="p-1.5 rounded-lg text-text-secondary hover:text-error hover:bg-error-bg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-dim">
+                <td class="px-4 py-3"><div class="w-9 h-9 rounded-lg bg-warning-bg flex items-center justify-center"><span class="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">photo_filter</span></div></td>
+                <td class="px-4 py-3 font-title text-body-sm font-semibold text-text-primary">Snapseed Pro</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary">v2.21</td>
+                <td class="px-4 py-3 font-body text-body-sm text-text-primary tabular-nums">650</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Draft</span></td>
+                <td class="px-4 py-3 text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="../07-edit-apk-desktop/07_EditAPK_Desktop.html" aria-label="Edit Snapseed Pro" class="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-primary-soft"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                    <button type="button" aria-label="Delete Snapseed Pro" class="p-1.5 rounded-lg text-text-secondary hover:text-error hover:bg-error-bg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Recent Requests Section -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-text-primary">Recent Requests</h2>
+          <a href="../09-requests-list-desktop/09_RequestsList_Desktop.html" class="font-label text-label-lg text-primary hover:underline">View all requests</a>
+        </div>
+        <div class="bg-surface border border-border rounded-xl divide-y divide-border-subtle shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+          <div class="px-md py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-md">
+              <span class="font-title text-body-sm font-semibold text-text-primary">Nova Launcher</span>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">Jan 20, 2025</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm">New</span>
+          </div>
+          <div class="px-md py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-md">
+              <span class="font-title text-body-sm font-semibold text-text-primary">Kinemaster Pro</span>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">Jan 18, 2025</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm">New</span>
+          </div>
+          <div class="px-md py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-md">
+              <span class="font-title text-body-sm font-semibold text-text-primary">1.1.1.1 VPN</span>
+              <span class="font-body text-body-sm text-text-secondary tabular-nums">Jan 15, 2025</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Reviewed</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

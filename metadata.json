@@ -1,0 +1,6 @@
+{
+  "name": "Uakasha APK Hub",
+  "description": "A clean, fast, trustworthy APK distribution platform with curated Android app downloads, version history, Google Drive integration, and an admin management portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

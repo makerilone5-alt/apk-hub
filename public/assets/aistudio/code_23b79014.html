@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02_APKDetail_Desktop — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[1024px] flex flex-col bg-page-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between">
+        <a href="../01-home-desktop/01_Home_Desktop.html" class="flex items-center gap-sm">
+          <span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">android</span>
+          </span>
+          <span class="font-headline text-headline-sm text-text-primary" data-design-text-token="headline-sm">Uakasha APK Hub</span>
+        </a>
+        <nav aria-label="Main navigation" class="flex items-center gap-lg">
+          <a href="../01-home-desktop/01_Home_Desktop.html" class="font-label text-label-lg text-text-secondary hover:text-text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../03-request-apk-desktop/03_RequestAPK_Desktop.html" class="font-label text-label-lg text-text-secondary hover:text-text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Request APK</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-2xl">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-sm text-body-sm text-text-secondary mb-lg">
+        <a href="../01-home-desktop/01_Home_Desktop.html" class="hover:text-primary">Home</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <span class="text-text-primary font-medium">YouTube Vanced</span>
+      </nav>
+
+      <!-- 60 / 40 Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Left Column (60% -> 7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+          <section class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-md">
+            <div class="flex items-start gap-lg">
+              <div class="w-24 h-24 rounded-2xl bg-error-bg border border-border flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-error text-[48px]" aria-hidden="true">play_circle</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h1 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">YouTube Vanced</h1>
+                <p class="font-body text-body-md text-text-secondary mt-0.5" data-design-text-token="body-md">Team Vanced</p>
+                <div class="flex items-center gap-sm flex-wrap mt-3">
+                  <span class="px-3 py-1 rounded-full bg-primary-soft text-primary font-label text-label-sm" data-design-text-token="label-sm">Media</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container text-text-secondary font-label text-label-sm" data-design-text-token="label-sm">Video</span>
+                  <span class="px-3 py-1 rounded-full bg-success-bg text-accent-dark font-label text-label-sm" data-design-text-token="label-sm">Free</span>
+                </div>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-text-secondary max-w-prose text-pretty" data-design-text-token="body-md">
+              YouTube Vanced is a popular modified Android client offering ad-free video streaming, built-in SponsorBlock, true AMOLED dark mode, Picture-in-Picture, and background audio playback without a subscription.
+            </p>
+          </section>
+
+          <!-- What's New -->
+          <section class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+            <h2 class="font-headline text-headline-sm text-text-primary mb-sm" data-design-text-token="headline-sm">What&#39;s New in v18.9.2</h2>
+            <ul class="list-disc pl-5 space-y-2 font-body text-body-sm text-text-secondary">
+              <li>Updated SponsorBlock API endpoints for faster intro and sponsor segment skipping.</li>
+              <li>Fixed Return YouTube Dislike count rendering on Shorts and standard videos.</li>
+              <li>Improved background playback stability on Android 14 devices.</li>
+            </ul>
+          </section>
+
+          <!-- Version History Accordion -->
+          <section class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
+            <h2 class="font-headline text-headline-sm text-text-primary mb-md" data-design-text-token="headline-sm">Version History</h2>
+            <div class="divide-y divide-border-subtle">
+              <div class="py-3 flex items-center justify-between">
+                <div class="flex items-center gap-md">
+                  <span class="px-2.5 py-1 rounded-full bg-success-bg text-accent-dark font-mono text-mono-sm" data-design-text-token="mono-sm">v18.9.2</span>
+                  <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">Jan 15, 2025</span>
+                  <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">48 MB</span>
+                </div>
+                <a href="#" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-lg bg-primary-soft text-primary hover:bg-primary hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                  <span>Download</span>
+                </a>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <div class="flex items-center gap-md">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container text-text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">v18.8.0</span>
+                  <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">Dec 10, 2024</span>
+                  <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">46 MB</span>
+                </div>
+                <a href="#" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-lg bg-surface-container text-text-primary hover:bg-border font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                  <span>Download</span>
+                </a>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <div class="flex items-center gap-md">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container text-text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">v18.7.1</span>
+                  <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">Nov 02, 2024</span>
+                  <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">45 MB</span>
+                </div>
+                <a href="#" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-lg bg-surface-container text-text-primary hover:bg-border font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                  <span>Download</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column (40% -> 5 cols) -->
+        <aside class="lg:col-span-5 flex flex-col gap-md">
+          <div class="bg-surface border border-border rounded-xl p-lg shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-lg">
+            <div class="grid grid-cols-2 gap-md pb-md border-b border-border-subtle">
+              <div>
+                <span class="block font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Version</span>
+                <span class="font-mono text-title-md text-text-primary" data-design-text-token="title-md">v18.9.2</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">File Size</span>
+                <span class="font-title text-title-md text-text-primary tabular-nums" data-design-text-token="title-md">48 MB</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Updated</span>
+                <span class="font-body text-body-sm text-text-primary tabular-nums" data-design-text-token="body-sm">Jan 15, 2025</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Downloads</span>
+                <span class="font-body text-body-sm text-text-primary tabular-nums" data-design-text-token="body-sm">3,412</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-6 py-3.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download APK</span>
+              </button>
+              <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-6 py-3 rounded-lg bg-surface hover:bg-surface-dim text-text-primary border border-border font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">add_to_drive</span>
+                <span data-design-text-token="label-lg">Download via Google Drive</span>
+              </button>
+              <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-6 py-3 rounded-lg bg-success-bg hover:bg-surface-container text-accent-dark font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-lg">Share on WhatsApp</span>
+              </button>
+            </div>
+
+            <div class="flex items-start gap-sm p-md rounded-lg bg-warning-bg border border-warning/30">
+              <span class="material-symbols-outlined text-warning text-[20px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <p class="font-body text-body-sm text-text-primary" data-design-text-token="body-sm">Only download APKs you trust. Enable &#39;Unknown Sources&#39; in settings.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-border py-lg px-xl">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">© 2025 Uakasha APK Hub</p>
+        <a href="../04-admin-login-desktop/04_AdminLogin_Desktop.html" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Admin Login</a>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

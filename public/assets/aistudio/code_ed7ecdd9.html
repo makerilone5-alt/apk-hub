@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08_VersionHistory_Mobile — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[884px] flex flex-col bg-page-bg pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border px-md py-3 flex items-center justify-between">
+      <div class="flex items-center gap-sm min-w-0">
+        <a href="../07-edit-apk-mobile/07_EditAPK_Mobile.html" aria-label="Back to Edit APK" class="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <span class="block font-headline text-title-md text-text-primary truncate">Version History</span>
+          <span class="block font-body text-label-sm text-text-secondary truncate">YouTube Vanced</span>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-success-bg text-accent-dark font-mono text-mono-sm shrink-0">v18.9.2 (Latest)</span>
+    </header>
+
+    <main class="flex-1 px-md py-lg flex flex-col gap-md">
+      <!-- Version Card 1 -->
+      <article class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="font-mono text-title-md text-text-primary font-semibold">v18.9.2</span>
+            <span class="px-2 py-0.5 rounded-full bg-success-bg text-accent-dark font-label text-label-sm">Latest</span>
+          </div>
+          <span class="font-body text-label-sm text-text-secondary tabular-nums">Jan 15, 2025</span>
+        </div>
+        <div class="flex items-center gap-md text-body-sm text-text-secondary tabular-nums">
+          <span>48 MB</span>
+          <span>·</span>
+          <span>Supabase</span>
+          <span>·</span>
+          <span>3,412 downloads</span>
+        </div>
+        <div class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+          <button type="button" class="flex-1 py-2 rounded-lg border border-border text-text-primary font-label text-label-sm">Edit</button>
+          <button type="button" class="flex-1 py-2 rounded-lg border border-error text-error font-label text-label-sm">Delete</button>
+        </div>
+      </article>
+
+      <!-- Version Card 2 -->
+      <article class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="font-mono text-title-md text-text-primary font-semibold">v18.8.0</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Published</span>
+          </div>
+          <span class="font-body text-label-sm text-text-secondary tabular-nums">Dec 10, 2024</span>
+        </div>
+        <div class="flex items-center gap-md text-body-sm text-text-secondary tabular-nums">
+          <span>46 MB</span>
+          <span>·</span>
+          <span>Drive Link</span>
+          <span>·</span>
+          <span>1,205 downloads</span>
+        </div>
+        <div class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+          <button type="button" class="flex-1 py-2 rounded-lg border border-border text-text-primary font-label text-label-sm">Edit</button>
+          <button type="button" class="flex-1 py-2 rounded-lg border border-error text-error font-label text-label-sm">Delete</button>
+        </div>
+      </article>
+
+      <!-- Version Card 3 -->
+      <article class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="font-mono text-title-md text-text-primary font-semibold">v18.7.1</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Published</span>
+          </div>
+          <span class="font-body text-label-sm text-text-secondary tabular-nums">Nov 02, 2024</span>
+        </div>
+        <div class="flex items-center gap-md text-body-sm text-text-secondary tabular-nums">
+          <span>45 MB</span>
+          <span>·</span>
+          <span>Supabase</span>
+          <span>·</span>
+          <span>890 downloads</span>
+        </div>
+        <div class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+          <button type="button" class="flex-1 py-2 rounded-lg border border-border text-text-primary font-label text-label-sm">Edit</button>
+          <button type="button" class="flex-1 py-2 rounded-lg border border-error text-error font-label text-label-sm">Delete</button>
+        </div>
+      </article>
+    </main>
+
+    <!-- FAB -->
+    <button type="button" id="addVerFab" class="fixed bottom-6 right-5 z-30 inline-flex items-center gap-sm px-5 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg shadow-lg">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span>Add New Version</span>
+    </button>
+
+    <!-- Add Version Modal -->
+    <div id="addVerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-md bg-text-primary/50">
+      <div class="w-full max-w-sm bg-surface rounded-2xl p-lg shadow-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-text-primary">Add New Version</h2>
+          <button type="button" id="closeVerModal" class="text-text-secondary"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-text-primary">Version Number</span>
+          <input type="text" placeholder="v18.10.0" class="w-full rounded-lg border border-border px-3.5 py-2 font-mono text-body-sm">
+        </label>
+        <div class="grid grid-cols-2 gap-xs p-1 rounded-lg bg-surface-container">
+          <button type="button" class="py-1.5 rounded-md bg-surface text-primary font-label text-label-sm shadow-sm">Supabase</button>
+          <button type="button" class="py-1.5 rounded-md text-text-secondary font-label text-label-sm">Drive Link</button>
+        </div>
+        <div class="border-2 border-dashed border-border rounded-xl p-md text-center bg-surface-dim">
+          <p class="font-body text-label-sm text-text-secondary">Tap to select .apk file</p>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-text-primary">Changelog</span>
+          <textarea rows="2" placeholder="What changed in this release?" class="w-full rounded-lg border border-border px-3.5 py-2 font-body text-body-sm"></textarea>
+        </label>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-lg text-text-primary">Set as Latest</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded border-border text-primary">
+        </div>
+        <button type="button" class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-lg">Save Version</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const fab = document.getElementById('addVerFab');
+    const modal = document.getElementById('addVerModal');
+    const closeBtn = document.getElementById('closeVerModal');
+    if (fab && modal) fab.addEventListener('click', () => modal.classList.remove('hidden'));
+    if (closeBtn && modal) closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+  </script>
+
+
+</body></html>

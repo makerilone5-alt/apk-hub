@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01_Home_Desktop — Uakasha APK Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'accent': '#10B981',
+        'accent-dark': '#047857',
+        'on-accent': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'page-bg': '#F7F9FC',
+        'surface-dim': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'background': '#FFFFFF',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#475569',
+        'border': '#E2E8F0',
+        'outline': '#E2E8F0',
+        'border-subtle': '#F1F5F9',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'warning': '#F59E0B',
+        'warning-bg': '#FFFBEB',
+        'success': '#10B981',
+        'success-bg': '#ECFDF5',
+        'primary-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-page-bg text-text-primary font-body">
+  <div class="min-h-[1024px] flex flex-col bg-page-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between">
+        <a href="../01-home-desktop/01_Home_Desktop.html" class="flex items-center gap-sm">
+          <span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">android</span>
+          </span>
+          <span class="font-headline text-headline-sm text-text-primary" data-design-text-token="headline-sm">Uakasha APK Hub</span>
+        </a>
+        <nav aria-label="Main navigation" class="flex items-center gap-lg">
+          <a href="../01-home-desktop/01_Home_Desktop.html" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+          <a href="../03-request-apk-desktop/03_RequestAPK_Desktop.html" class="font-label text-label-lg text-text-secondary hover:text-text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Request APK</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-surface border-b border-border py-2xl px-xl">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-md">
+          <h1 class="font-headline text-display-lg text-text-primary text-balance" data-design-text-token="display-lg">Download Trusted APKs — Fast &amp; Free</h1>
+          <p class="font-body text-body-md text-text-secondary max-w-prose text-pretty" data-design-text-token="body-md">Browse our curated collection of APKs. Always updated, always safe.</p>
+          <div class="w-full max-w-xl mt-sm relative flex items-center">
+            <span class="material-symbols-outlined text-text-muted text-[20px] absolute left-4 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search APKs by name, version, or category..." class="w-full rounded-lg border border-border bg-page-bg pl-11 pr-4 py-3.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </div>
+      </section>
+
+      <!-- APK 3-Column Grid -->
+      <section class="max-w-7xl mx-auto px-xl py-2xl" aria-label="Curated APK Directory">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+          <!-- Card 1: YouTube Vanced -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col justify-between gap-md h-full">
+            <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex flex-col gap-md group">
+              <div class="flex items-start gap-md">
+                <div class="w-16 h-16 rounded-xl bg-error-bg border border-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-error text-[32px]" aria-hidden="true">play_circle</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-sm flex-wrap">
+                    <h2 class="font-title text-title-lg text-text-primary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">YouTube Vanced</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-success-bg text-accent-dark font-label text-label-sm" data-design-text-token="label-sm">NEW</span>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary mt-1 line-clamp-2" data-design-text-token="body-sm">Ad-free video streaming with SponsorBlock, AMOLED dark theme, and background play.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm flex-wrap">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container text-text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">v18.9.2</span>
+                <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">48 MB</span>
+                <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">3.4k downloads</span>
+              </div>
+            </a>
+            <footer class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+              <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex-1 inline-flex items-center justify-center gap-sm px-4 py-2.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download</span>
+              </a>
+              <button type="button" aria-label="Share YouTube Vanced on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface hover:bg-surface-dim text-text-secondary border border-border transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: GBWhatsApp -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col justify-between gap-md h-full">
+            <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex flex-col gap-md group">
+              <div class="flex items-start gap-md">
+                <div class="w-16 h-16 rounded-xl bg-success-bg border border-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-accent-dark text-[32px]" aria-hidden="true">chat</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h2 class="font-title text-title-lg text-text-primary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">GBWhatsApp</h2>
+                  <p class="font-body text-body-sm text-text-secondary mt-1 line-clamp-2" data-design-text-token="body-sm">Enhanced messaging client with custom themes, dual-account support, and privacy controls.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm flex-wrap">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container text-text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">v9.65</span>
+                <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">52 MB</span>
+                <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">2.1k downloads</span>
+              </div>
+            </a>
+            <footer class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+              <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex-1 inline-flex items-center justify-center gap-sm px-4 py-2.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download</span>
+              </a>
+              <button type="button" aria-label="Share GBWhatsApp on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface hover:bg-surface-dim text-text-secondary border border-border transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Spotify Premium Mod -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col justify-between gap-md h-full">
+            <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex flex-col gap-md group">
+              <div class="flex items-start gap-md">
+                <div class="w-16 h-16 rounded-xl bg-success-bg border border-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-accent-dark text-[32px]" aria-hidden="true">music_note</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h2 class="font-title text-title-lg text-text-primary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">Spotify Premium Mod</h2>
+                  <p class="font-body text-body-sm text-text-secondary mt-1 line-clamp-2" data-design-text-token="body-sm">Stream millions of tracks with unlimited skips, high-bitrate audio, and zero ads.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm flex-wrap">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container text-text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">v8.8.0</span>
+                <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">38 MB</span>
+                <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">1.8k downloads</span>
+              </div>
+            </a>
+            <footer class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+              <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex-1 inline-flex items-center justify-center gap-sm px-4 py-2.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download</span>
+              </a>
+              <button type="button" aria-label="Share Spotify Premium Mod on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface hover:bg-surface-dim text-text-secondary border border-border transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: TikTok Lite -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col justify-between gap-md h-full">
+            <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex flex-col gap-md group">
+              <div class="flex items-start gap-md">
+                <div class="w-16 h-16 rounded-xl bg-primary-soft border border-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-primary text-[32px]" aria-hidden="true">movie</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h2 class="font-title text-title-lg text-text-primary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">TikTok Lite</h2>
+                  <p class="font-body text-body-sm text-text-secondary mt-1 line-clamp-2" data-design-text-token="body-sm">Fast, data-saving short video feed built for smooth playback on any Android device.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm flex-wrap">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container text-text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">v30.2.1</span>
+                <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">61 MB</span>
+                <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">980 downloads</span>
+              </div>
+            </a>
+            <footer class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+              <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex-1 inline-flex items-center justify-center gap-sm px-4 py-2.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download</span>
+              </a>
+              <button type="button" aria-label="Share TikTok Lite on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface hover:bg-surface-dim text-text-secondary border border-border transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 5: Snapseed Pro -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col justify-between gap-md h-full">
+            <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex flex-col gap-md group">
+              <div class="flex items-start gap-md">
+                <div class="w-16 h-16 rounded-xl bg-warning-bg border border-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-warning text-[32px]" aria-hidden="true">photo_filter</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h2 class="font-title text-title-lg text-text-primary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">Snapseed Pro</h2>
+                  <p class="font-body text-body-sm text-text-secondary mt-1 line-clamp-2" data-design-text-token="body-sm">Professional RAW photo editor with selective adjustments, healing brush, and film presets.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm flex-wrap">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container text-text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">v2.21</span>
+                <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">29 MB</span>
+                <span class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">650 downloads</span>
+              </div>
+            </a>
+            <footer class="flex items-center gap-sm pt-sm border-t border-border-subtle">
+              <a href="../02-apk-detail-desktop/02_APKDetail_Desktop.html" class="flex-1 inline-flex items-center justify-center gap-sm px-4 py-2.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download</span>
+              </a>
+              <button type="button" aria-label="Share Snapseed Pro on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface hover:bg-surface-dim text-text-secondary border border-border transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-border py-lg px-xl">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">© 2025 Uakasha APK Hub</p>
+        <a href="../04-admin-login-desktop/04_AdminLogin_Desktop.html" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Admin Login</a>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
