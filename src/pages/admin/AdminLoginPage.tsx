@@ -7,7 +7,6 @@ import { Button } from '../../components/ui/Button';
 export function AdminLoginPage() {
   const { isAuthenticated, loading: authLoading, loginWithCredentials } = useAuth();
   const navigate = useNavigate();
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -15,13 +14,11 @@ export function AdminLoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!authLoading && isAuthenticated) {
-      navigate('/admin/dashboard', { replace: true });
-    }
+    if (!authLoading && isAuthenticated) navigate('/admin/dashboard', { replace: true });
   }, [authLoading, isAuthenticated, navigate]);
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setError(null);
     if (!email.trim() || !password) {
       setError('Email and password are required.');
@@ -42,8 +39,80 @@ export function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-page-bg p-lg md:p-xl">
       <main className="w-full max-w-[420px] bg-surface border border-border rounded-xl p-lg md:p-xl shadow-[0_2px_12px_rgba(0,0,0,0.07)] flex flex-col gap-lg">
         <div className="flex flex-col items-center text-center gap-sm">
-          <p className="text-center font-body text-body-sm text-text-secondary">
-          Sign in with your administrator email and password. Google Drive can be connected securely after login.
+          <div className="flex items-center gap-sm">
+            <span className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+              <Smartphone size={20} aria-hidden="true" />
+            </span>
+            <span className="font-headline text-title-lg md:text-headline-sm text-text-primary">
+              Uakasha APK Hub
+            </span>
+            <span className="w-7 h-7 rounded-full bg-surface-container text-text-secondary flex items-center justify-center">
+              <Lock size={15} aria-hidden="true" />
+            </span>
+          </div>
+          <div className="mt-sm">
+            <h1 className="font-headline text-headline-md text-text-primary">Admin Access</h1>
+            <p className="font-body text-body-sm text-text-secondary mt-1">
+              This area is restricted to administrators only.
+            </p>
+          </div>
+        </div>
+
+        {error && (
+          <div role="alert" className="flex items-center gap-sm p-3 rounded-lg bg-error-bg border border-error/30 text-error">
+            <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
+            <span className="font-body text-body-sm">{error}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-md">
+          <label className="flex flex-col gap-1.5">
+            <span className="font-label text-label-lg text-text-primary">Email</span>
+            <div className="relative flex items-center">
+              <Mail size={18} className="text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true" />
+              <input
+                type="email"
+                autoComplete="username"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="admin@example.com"
+                className="w-full rounded-lg border border-border bg-surface pl-10 pr-4 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            </div>
+          </label>
+
+          <label className="flex flex-col gap-1.5">
+            <span className="font-label text-label-lg text-text-primary">Password</span>
+            <div className="relative flex items-center">
+              <Lock size={18} className="text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Enter admin password"
+                className="w-full rounded-lg border border-border bg-surface pl-10 pr-10 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((previous) => !previous)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3 text-text-muted hover:text-text-primary cursor-pointer"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+          </label>
+
+          <Button type="submit" loading={submitting} className="w-full mt-sm py-3">
+            Sign In
+          </Button>
+        </form>
+
+        <p className="text-center font-body text-body-sm text-text-secondary">
+          Google Drive can be connected securely after you sign in.
         </p>
 
         <div className="text-center pt-sm border-t border-border-subtle">
