@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Menu, PlusSquare, Smartphone, X } from 'lucide-react';
 import { getSiteSettings, type SiteSettings } from '../../services/apiService';
