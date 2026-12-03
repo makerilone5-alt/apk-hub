@@ -5,7 +5,7 @@ import {
   CloudUpload,
   Inbox,
   Download,
-  LayoutControl Panel,
+  LayoutDashboard,
   LayoutGrid,
   LogOut,
   Menu,
@@ -45,7 +45,7 @@ export function AdminShell({
       key: 'dashboard' as const,
       label: 'Control Panel',
       to: '/admin/dashboard',
-      icon: LayoutControl Panel,
+      icon: LayoutDashboard,
     },
     {
       key: 'upload' as const,
