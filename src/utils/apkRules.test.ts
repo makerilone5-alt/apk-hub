@@ -8,6 +8,7 @@ import {
   validateApkRequestInput,
   isValidGoogleDriveUrl,
   extractGoogleDriveFileId,
+  buildGoogleDriveDownloadUrl,
   calculateTotalDownloads,
 } from './apkRules';
 import { formatFileSize, formatCompactDownloads } from './formatters';
@@ -116,6 +117,11 @@ test('Google Drive URL parsing and validation', () => {
   const driveUrl = 'https://drive.google.com/file/d/1aBcDeFgHiJkLmNoPqRsTuVwXyZ/view?usp=sharing';
   assert.equal(isValidGoogleDriveUrl(driveUrl), true);
   assert.equal(extractGoogleDriveFileId(driveUrl), '1aBcDeFgHiJkLmNoPqRsTuVwXyZ');
+  assert.equal(
+    buildGoogleDriveDownloadUrl(driveUrl),
+    'https://drive.google.com/uc?export=download&id=1aBcDeFgHiJkLmNoPqRsTuVwXyZ',
+  );
+  assert.equal(buildGoogleDriveDownloadUrl('https://drive.google.com/drive/folders/not-a-file'), null);
   assert.equal(isValidGoogleDriveUrl('https://example.com/file.apk'), false);
 });
 

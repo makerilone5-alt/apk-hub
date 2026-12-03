@@ -84,6 +84,12 @@ export function extractGoogleDriveFileId(url: string): string | null {
   return null;
 }
 
+export function buildGoogleDriveDownloadUrl(url: string): string | null {
+  const fileId = extractGoogleDriveFileId(url);
+  if (!fileId) return null;
+  return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+}
+
 export function calculateTotalDownloads(versions: Pick<ApkVersion, 'download_count'>[]): number {
   return versions.reduce((sum, v) => sum + (v.download_count || 0), 0);
 }
