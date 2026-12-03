@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Menu, PlusSquare, Smartphone, X } from 'lucide-react';
 import { getSiteSettings, type SiteSettings } from '../../services/apiService';
@@ -33,7 +33,10 @@ export function PublicShell({
   const isRequest = location.pathname === '/request';
 
   return (
-    <div className="min-h-screen flex flex-col bg-page-bg pb-16 md:pb-0">
+    <div
+      className="min-h-screen flex flex-col bg-page-bg pb-16 md:pb-0"
+      style={{ '--color-primary': siteSettings?.accent_color || '#2563eb', '--color-primary-dark': siteSettings?.accent_color || '#2563eb' } as CSSProperties}
+    >
       {/* Desktop Top Navbar */}
       <header className="hidden md:block sticky top-0 z-30 bg-surface border-b border-border">
         <div className="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between">
