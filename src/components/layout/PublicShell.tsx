@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Menu, PlusSquare, Smartphone, X } from 'lucide-react';
 import { getSiteSettings, type SiteSettings } from '../../services/apiService';
+import { AiChatWidget } from '../apk/AiChatWidget';
 
 interface PublicShellProps {
   children: ReactNode;
@@ -184,6 +185,7 @@ export function PublicShell({
           <span>Request APK</span>
         </Link>}
       </nav>
+      <AiChatWidget />
     </div>
   );
 }
