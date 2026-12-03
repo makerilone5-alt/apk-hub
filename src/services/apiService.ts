@@ -467,3 +467,61 @@ export async function deleteStorageFile(path: string): Promise<void> {
   const { error } = await client().storage.from('apk-files').remove([path]);
   throwIfError(error);
 }
+
+export interface SiteSettings {
+  site_name: string;
+  tagline: string;
+  description: string;
+  logo_url: string | null;
+  accent_color: string;
+  footer_text: string;
+  show_requests: boolean;
+}
+const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  site_name: 'Uakasha APK Hub',
+  tagline: 'Download Trusted APKs — Fast & Free',
+  description: 'Browse our curated collection of APKs. Always updated, always safe.',
+  logo_url: null,
+  accent_color: '#2563eb',
+  footer_text: '© 2025 Uakasha APK Hub',
+  show_requests: true,
+};
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const { data, error } = await client().from('site_settings').select('site_name,tagline,description,logo_url,accent_color,footer_text,show_requests').eq('id', true).maybeSingle();
+  if (error) {
+    console.warn('Could not load site settings:', error.message);
+    return DEFAULT_SITE_SETTINGS;
+  }
+  return { ...DEFAULT_SITE_SETTINGS, ...(data || {}) } as SiteSettings;
+}
+export async function updateSiteSettings(input: SiteSettings): Promise<SiteSettings> {
+  await requireAdmin();
+  const { data, error } = await client().from('site_settings')
+    .update({
+      site_name: input.site_name.trim(),
+      tagline: input.tagline.trim(),
+      description: input.description.trim(),
+      logo_url: input.logo_url || null,
+      accent_color: input.accent_color,
+      footer_text: input.footer_text.trim(),
+      show_requests: input.show_requests,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', true)
+    .select('site_name,tagline,description,logo_url,accent_color,footer_text,show_requests')
+    .single();
+  throwIfError(error);
+  return data as SiteSettings;
+}
+export async function uploadSiteLogo(file: File): Promise<string> {
+  await requireAdmin();
+  if (!file.type.startsWith('image/')) throw new Error('Choose a PNG, JPG, SVG, or WebP logo image.');
+  if (file.size > 5 * 1024 * 1024) throw new Error('Logo images must be 5 MB or smaller.');
+  const extension = (file.name.split('.').pop() || 'png').replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'png';
+  const path = 'branding/' + crypto.randomUUID() + '.' + extension;
+  const { error } = await client().storage.from('apk-files').upload(path, file, {
+    cacheControl: '3600', contentType: file.type, upsert: false,
+  });
+  throwIfError(error);
+  return publicFileUrl(path);
+}
