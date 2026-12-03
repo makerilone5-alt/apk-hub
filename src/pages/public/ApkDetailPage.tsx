@@ -11,6 +11,7 @@ import { Spinner } from '../../components/ui/Spinner';
 import { AiThinkingAdvisorModal } from '../../components/apk/AiThinkingAdvisorModal';
 import { formatDate, formatFileSize } from '../../utils/formatters';
 import { generateWhatsAppShareUrl } from '../../utils/whatsapp';
+import { buildGoogleDriveDownloadUrl } from '../../utils/apkRules';
 
 export function ApkDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -86,7 +87,10 @@ export function ApkDetailPage() {
     }
 
     if (source === 'drive') {
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      // Use the direct download endpoint so users do not land on Drive's preview page.
+      // The Drive file must be shared as "Anyone with the link — Viewer".
+      const directDownloadUrl = buildGoogleDriveDownloadUrl(targetUrl) || targetUrl;
+      window.open(directDownloadUrl, '_blank', 'noopener,noreferrer');
     } else {
       const anchor = document.createElement('a');
       anchor.href = targetUrl;
