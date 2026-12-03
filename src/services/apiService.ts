@@ -204,13 +204,17 @@ export async function updateApk(id: string, input: UpdateApkInput): Promise<ApkW
     if (file_size_mb !== undefined) versionFields.file_size_mb = file_size_mb;
     if (changelog !== undefined) versionFields.changelog = changelog;
     if (current.latest_version_id) {
-      const { data: existing, error: existingError } = await db.from('apk_versions').select('file_url,drive_url').eq('id', current.latest_version_id).single();
+      const { data: existing, error: existingError } = await db.from('apk_versions').select('file_url,drive_url,storage_path').eq('id', current.latest_version_id).single();
       throwIfError(existingError);
       const { error } = await db.from('apk_versions').update({
         ...versionFields,
         download_type: resolveDownloadType(file_url === undefined ? existing.file_url : file_url, drive_url === undefined ? existing.drive_url : drive_url),
       }).eq('id', current.latest_version_id);
       throwIfError(error);
+      if (storage_path !== undefined && existing.storage_path && existing.storage_path !== storage_path) {
+        try { await deleteApkStorageObject(existing.storage_path); }
+        catch (storageError) { console.warn('APK metadata updated, but the previous file could not be removed:', storageError); }
+      }
     } else {
       if (!version_number || (!file_url && !drive_url)) throw new Error('This APK has no version yet. Add a version number and a file or Drive link.');
       const { data: version, error } = await db.from('apk_versions').insert({
@@ -270,7 +274,7 @@ export async function createVersion(apkId: string, input: Omit<CreateVersionInpu
 export async function updateVersion(versionId: string, input: UpdateVersionInput): Promise<ApkVersion> {
   await requireAdmin();
   const db = client();
-  const { data: current, error: currentError } = await db.from('apk_versions').select('id,apk_id,is_latest').eq('id', versionId).single();
+  const { data: current, error: currentError } = await db.from('apk_versions').select('id,apk_id,is_latest,storage_path').eq('id', versionId).single();
   throwIfError(currentError);
   const updateFields: Record<string, unknown> = { ...input };
   if (input.version_number !== undefined) updateFields.version_number = input.version_number.trim();
@@ -284,6 +288,15 @@ export async function updateVersion(versionId: string, input: UpdateVersionInput
   }
   const { data: updated, error } = await db.from('apk_versions').update(updateFields).eq('id', versionId).select('*').single();
   throwIfError(error);
+  if (input.storage_path !== undefined && current.storage_path && current.storage_path !== input.storage_path) {
+    const { count: references, error: referencesError } = await db.from('apk_versions')
+      .select('id', { count: 'exact', head: true }).eq('storage_path', current.storage_path);
+    throwIfError(referencesError);
+    if (!references) {
+      try { await deleteApkStorageObject(current.storage_path); }
+      catch (storageError) { console.warn('Version updated, but the previous file could not be removed:', storageError); }
+    }
+  }
   if (input.is_latest === true) {
     const { error: linkError } = await db.from('apks').update({ latest_version_id: versionId }).eq('id', current.apk_id);
     throwIfError(linkError);
@@ -308,8 +321,13 @@ export async function deleteVersion(versionId: string): Promise<void> {
   const { error } = await db.from('apk_versions').delete().eq('id', versionId);
   throwIfError(error);
   if (current.storage_path) {
-    try { await deleteApkStorageObject(current.storage_path); }
-    catch (storageError) { console.warn('Version deleted, but its storage object could not be removed:', storageError); }
+    const { count: references, error: referencesError } = await db.from('apk_versions')
+      .select('id', { count: 'exact', head: true }).eq('storage_path', current.storage_path);
+    throwIfError(referencesError);
+    if (!references) {
+      try { await deleteApkStorageObject(current.storage_path); }
+      catch (storageError) { console.warn('Version deleted, but its storage object could not be removed:', storageError); }
+    }
   }
   if (current.is_latest) {
     const { data: next, error: nextError } = await db.from('apk_versions').select('id').eq('apk_id', current.apk_id)
