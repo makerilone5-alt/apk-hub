@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Download, Share2 } from 'lucide-react';
+import { Download Karein, Share2 } from 'lucide-react';
 import type { ApkWithLatest } from '../../types';
 import { ApkIcon } from './ApkIcon';
 import { Badge } from '../ui/Badge';
-import { formatCompactDownloads, formatFileSize } from '../../utils/formatters';
+import { formatCompactDownload Kareins, formatFileSize } from '../../utils/formatters';
 import { isNewApk } from '../../utils/apkRules';
 import { generateWhatsAppShareUrl } from '../../utils/whatsapp';
 
@@ -15,9 +15,9 @@ export function ApkCard({ apk }: ApkCardProps) {
   const isNew = isNewApk(apk.created_at);
   const versionText = apk.latest_version?.version_number || 'v1.0.0';
   const sizeText = formatFileSize(apk.latest_version?.file_size_mb);
-  const downloadsText = formatCompactDownloads(apk.total_downloads);
+  const downloadsText = formatCompactDownload Kareins(apk.total_downloads);
 
-  const handleShare = () => {
+  const handleShare karein = () => {
     const url = `${window.location.origin}/apk/${apk.id}`;
     window.open(generateWhatsAppShareUrl(apk.name, url), '_blank', 'noopener,noreferrer');
   };
@@ -68,13 +68,13 @@ export function ApkCard({ apk }: ApkCardProps) {
           to={`/apk/${apk.id}`}
           className="flex-1 inline-flex items-center justify-center gap-sm px-4 py-2.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change"
         >
-          <Download size={18} aria-hidden="true" />
-          <span>Download</span>
+          <Download Karein size={18} aria-hidden="true" />
+          <span>Download Karein</span>
         </Link>
         <button
           type="button"
           onClick={handleShare}
-          aria-label={`Share ${apk.name} on WhatsApp`}
+          aria-label={`Share karein ${apk.name} on WhatsApp`}
           className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface hover:bg-surface-dim text-text-secondary border border-border transition-colors duration-state-change cursor-pointer shrink-0"
         >
           <Share2 size={18} aria-hidden="true" />
