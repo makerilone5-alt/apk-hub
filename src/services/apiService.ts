@@ -63,9 +63,21 @@ export async function getApkById(id: string): Promise<{ apk: ApkWithLatest; vers
   return { apk: apk as ApkWithLatest, versions: (versions || []) as ApkVersion[] };
 }
 export async function incrementDownloadCount(versionId: string): Promise<{ version: ApkVersion; total_downloads: number }> {
-  const { data, error } = await client().rpc('increment_apk_download', { p_version_id: versionId });
+  const db = client();
+  // The database trigger always increments by exactly one, regardless of the submitted value.
+  const { data: version, error } = await db.from('apk_versions')
+    .update({ download_count: 0 })
+    .eq('id', versionId)
+    .eq('is_published', true)
+    .select('*')
+    .single();
   throwIfError(error);
-  return data as { version: ApkVersion; total_downloads: number };
+  const { data: apk, error: apkError } = await db.from('apks')
+    .select('total_downloads')
+    .eq('id', version.apk_id)
+    .single();
+  throwIfError(apkError);
+  return { version: version as ApkVersion, total_downloads: Number(apk.total_downloads || 0) };
 }
 export async function submitApkRequest(input: SubmitRequestInput): Promise<ApkRequest> {
   const { data, error } = await client().from('apk_requests').insert({
@@ -334,6 +346,7 @@ export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
   const promise = new Promise<{ file_url: string; storage_path: string; file_name: string; file_size_mb: number }>((resolve, reject) => {
     void (async () => {
       try {
+        await requireAdmin();
         const { data, error } = await db.auth.getSession();
         throwIfError(error);
         if (!data.session?.access_token) throw new Error('Please sign in before uploading an APK.');
