@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Menu, PlusSquare, Smartphone, X } from 'lucide-react';
+import { Home, Menu, PlusSquare, ShieldCheck, Smartphone, X } from 'lucide-react';
 import { getSiteSettings, type SiteSettings } from '../../services/apiService';
 import { AiChatWidget } from '../apk/AiChatWidget';
 
@@ -66,6 +66,13 @@ export function PublicShell({
             >
               Request APK
             </Link>}
+            <Link
+              to="/admin/login"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-label text-label-lg text-on-primary shadow-sm hover:opacity-90 transition-opacity"
+            >
+              <ShieldCheck size={18} aria-hidden="true" />
+              Admin Panel
+            </Link>
           </nav>
         </div>
       </header>
@@ -164,7 +171,7 @@ export function PublicShell({
       {/* Mobile Fixed Bottom Navigation */}
       <nav
         aria-label="Primary mobile navigation"
-        className={`md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border grid ${showRequests ? 'grid-cols-2' : 'grid-cols-1'}`}
+        className={`md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border grid ${showRequests ? 'grid-cols-3' : 'grid-cols-2'}`}
       >
         <Link
           to="/"
@@ -184,6 +191,13 @@ export function PublicShell({
           <PlusSquare size={20} aria-hidden="true" />
           <span>Request APK</span>
         </Link>}
+        <Link
+          to="/admin/login"
+          className="flex flex-col items-center justify-center py-2.5 font-label text-label-sm gap-0.5 text-primary"
+        >
+          <ShieldCheck size={20} aria-hidden="true" />
+          <span>Admin Panel</span>
+        </Link>
       </nav>
       <AiChatWidget />
     </div>
