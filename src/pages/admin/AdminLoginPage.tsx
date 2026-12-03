@@ -4,10 +4,10 @@ import { AlertCircle, Eye, EyeOff, Lock, Mail, Smartphone } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../../components/ui/Button';
 
-export function AdminLogin KareinPage() {
+export function AdminLoginPage() {
   const { isAuthenticated, loading: authLoading, loginWithCredentials } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail Address] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -75,7 +75,7 @@ export function AdminLogin KareinPage() {
                 autoComplete="username"
                 required
                 value={email}
-                onChange={(event) => setEmail Address(event.target.value)}
+                onChange={(event) => setEmail(event.target.value)}
                 placeholder="admin@example.com"
                 className="w-full rounded-lg border border-border bg-surface pl-10 pr-4 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
