@@ -30,7 +30,7 @@ export function PublicShell({
   const siteName = siteSettings?.site_name || 'Uakasha APK Hub';
   const showRequests = siteSettings?.show_requests !== false;
 
-  const isShuru = location.pathname === '/' || location.pathname.startsWith('/apk/');
+  const isHome = location.pathname === '/' || location.pathname.startsWith('/apk/');
   const isRequest = location.pathname === '/request';
 
   return (
@@ -53,10 +53,10 @@ export function PublicShell({
             <Link
               to="/"
               className={`font-label text-label-lg transition-colors duration-state-change ${
-                isShuru ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+                isHome ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
               }`}
             >
-              Shuru
+              Home
             </Link>
             {showRequests && <Link
               to="/request"
@@ -124,10 +124,10 @@ export function PublicShell({
             to="/"
             onClick={() => setMobileMenuOpen(false)}
             className={`block px-3 py-2 rounded-lg font-label text-label-lg ${
-              isShuru ? 'bg-primary-soft text-primary' : 'text-text-secondary hover:bg-surface-dim'
+              isHome ? 'bg-primary-soft text-primary' : 'text-text-secondary hover:bg-surface-dim'
             }`}
           >
-            Shuru
+            Home
           </Link>
           {showRequests && <Link
             to="/request"
@@ -176,11 +176,11 @@ export function PublicShell({
         <Link
           to="/"
           className={`flex flex-col items-center justify-center py-2.5 font-label text-label-sm gap-0.5 ${
-            isShuru ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+            isHome ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
           }`}
         >
-          <Shuru size={20} aria-hidden="true" />
-          <span>Shuru</span>
+          <Home size={20} aria-hidden="true" />
+          <span>Home</span>
         </Link>
         {showRequests && <Link
           to="/request"
