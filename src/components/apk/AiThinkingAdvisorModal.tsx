@@ -6,7 +6,7 @@ import { Spinner } from '../ui/Spinner';
 
 interface AiThinkingAdvisorModalProps {
   open: boolean;
-  onBand karein: () => void;
+  onClose: () => void;
   title?: string;
   placeholder?: string;
   context?: string;
@@ -16,7 +16,7 @@ interface AiThinkingAdvisorModalProps {
 
 export function AiThinkingAdvisorModal({
   open,
-  onBand karein,
+  onClose,
   title = 'APK Compatibility & Safety Advisor',
   placeholder = 'Ask a complex question about Android version compatibility, permissions, or troubleshooting...',
   context,
@@ -54,7 +54,7 @@ export function AiThinkingAdvisorModal({
   };
 
   return (
-    <Modal open={open} onBand karein={onBand karein} title={title} maxWidthClass="max-w-[36rem]">
+    <Modal open={open} onClose={onClose} title={title} maxWidthClass="max-w-[36rem]">
       <div className="flex flex-col gap-md">
         <div className="flex items-center gap-xs text-label-sm text-primary bg-primary-soft px-3 py-1.5 rounded-lg self-start">
           <BrainCircuit size={15} aria-hidden="true" />
@@ -90,7 +90,7 @@ export function AiThinkingAdvisorModal({
           <div className="flex items-center justify-end gap-sm">
             <button
               type="button"
-              onClick={onBand karein}
+              onClick={onClose}
               className="px-4 py-2 rounded-lg border border-border font-label text-label-lg text-text-primary cursor-pointer"
             >
               Band karein
