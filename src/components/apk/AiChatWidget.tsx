@@ -9,7 +9,7 @@ export function AiChatWidget() {
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', text: 'السلام علیکم! میں APK Hub کا AI مددگار ہوں۔ کسی APK، ورژن، انسٹالیشن یا مطابقت کے بارے میں پوچھیں۔' },
+    { role: 'assistant', text: 'Assalam-o-alaikum! Main APK Hub ka AI madadgar hoon. Kisi APK, version, installation ya compatibility ke bare mein poochein.' },
   ]);
   const send = async (event: FormEvent) => {
     event.preventDefault();
@@ -27,7 +27,7 @@ export function AiChatWidget() {
       });
       setMessages((items) => [...items, { role: 'assistant', text: result.answer }]);
     } catch (error) {
-      setMessages((items) => [...items, { role: 'assistant', text: error instanceof Error ? error.message : 'معذرت، ابھی جواب نہیں مل سکا۔ دوبارہ کوشش کریں۔' }]);
+      setMessages((items) => [...items, { role: 'assistant', text: error instanceof Error ? error.message : 'Maazrat, abhi jawab nahi mil saka. Dobara koshish karein.' }]);
     } finally { setBusy(false); }
   };
   return (
@@ -39,7 +39,7 @@ export function AiChatWidget() {
         </header>
         <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-3">
           {messages.map((m, i) => <div key={i} className={`max-w-[90%] rounded-xl p-3 text-sm whitespace-pre-wrap ${m.role === 'user' ? 'self-end bg-primary text-on-primary' : 'self-start bg-surface-container text-text-primary'}`}>{m.text}</div>)}
-          {busy && <div className="self-start flex items-center gap-2 text-sm text-text-secondary"><Spinner size={16}/> جواب تیار ہو رہا ہے…</div>}
+          {busy && <div className="self-start flex items-center gap-2 text-sm text-text-secondary"><Spinner size={16}/> Jawab tayyar ho raha hai...</div>}
         </div>
         <form onSubmit={send} className="p-3 border-t border-border flex gap-2">
           <input value={query} onChange={(e) => setQuery(e.target.value)} maxLength={1500} placeholder="Apna sawal likhein..." className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-sm" />
