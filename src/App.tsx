@@ -14,6 +14,7 @@ import { AdminUploadApkPage } from './pages/admin/AdminUploadApkPage';
 import { AdminEditApkPage } from './pages/admin/AdminEditApkPage';
 import { AdminVersionHistoryPage } from './pages/admin/AdminVersionHistoryPage';
 import { AdminRequestsPage } from './pages/admin/AdminRequestsPage';
+import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 
 export default function App() {
   return (
@@ -56,6 +57,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <AdminVersionHistoryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <ProtectedRoute>
+                <AdminSettingsPage />
               </ProtectedRoute>
             }
           />

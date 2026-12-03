@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Menu, PlusSquare, Smartphone, X } from 'lucide-react';
+import { getSiteSettings, type SiteSettings } from '../../services/apiService';
 
 interface PublicShellProps {
   children: ReactNode;
@@ -19,6 +20,14 @@ export function PublicShell({
 }: PublicShellProps) {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings | null>(null);
+
+  useEffect(() => {
+    getSiteSettings().then(setSiteSettings).catch(() => undefined);
+  }, []);
+
+  const siteName = siteSettings?.site_name || 'Uakasha APK Hub';
+  const showRequests = siteSettings?.show_requests !== false;
 
   const isHome = location.pathname === '/' || location.pathname.startsWith('/apk/');
   const isRequest = location.pathname === '/request';
@@ -30,10 +39,10 @@ export function PublicShell({
         <div className="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-sm">
             <span className="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <Smartphone size={20} aria-hidden="true" />
+              {siteSettings?.logo_url ? <img src={siteSettings.logo_url} alt="" className="w-full h-full object-contain rounded-lg" /> : <Smartphone size={20} aria-hidden="true" />}
             </span>
             <span className="font-headline text-headline-sm text-text-primary">
-              Uakasha APK Hub
+              {siteName}
             </span>
           </Link>
           <nav aria-label="Main navigation" className="flex items-center gap-lg">
@@ -45,14 +54,14 @@ export function PublicShell({
             >
               Home
             </Link>
-            <Link
+            {showRequests && <Link
               to="/request"
               className={`font-label text-label-lg transition-colors duration-state-change ${
                 isRequest ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               Request APK
-            </Link>
+            </Link>}
           </nav>
         </div>
       </header>
@@ -74,10 +83,10 @@ export function PublicShell({
         ) : (
           <Link to="/" className="flex items-center gap-sm min-w-0">
             <span className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <Smartphone size={18} aria-hidden="true" />
+              {siteSettings?.logo_url ? <img src={siteSettings.logo_url} alt="" className="w-full h-full object-contain rounded-lg" /> : <Smartphone size={18} aria-hidden="true" />}
             </span>
             <span className="font-headline text-title-md text-text-primary truncate">
-              Uakasha APK Hub
+              {siteName}
             </span>
           </Link>
         )}
@@ -109,7 +118,7 @@ export function PublicShell({
           >
             Home
           </Link>
-          <Link
+          {showRequests && <Link
             to="/request"
             onClick={() => setMobileMenuOpen(false)}
             className={`block px-3 py-2 rounded-lg font-label text-label-lg ${
@@ -119,7 +128,7 @@ export function PublicShell({
             }`}
           >
             Request APK
-          </Link>
+          </Link>}
           <Link
             to="/admin/login"
             onClick={() => setMobileMenuOpen(false)}
@@ -137,7 +146,7 @@ export function PublicShell({
       {!hideDesktopFooter && (
         <footer className="hidden md:block bg-surface border-t border-border py-lg px-xl">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <p className="font-body text-body-sm text-text-secondary">© 2025 Uakasha APK Hub</p>
+            <p className="font-body text-body-sm text-text-secondary">{siteSettings?.footer_text || '© 2025 Uakasha APK Hub'}</p>
             <Link
               to="/admin/login"
               className="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change"
@@ -151,7 +160,7 @@ export function PublicShell({
       {/* Mobile Fixed Bottom Navigation */}
       <nav
         aria-label="Primary mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border grid grid-cols-2"
+        className={`md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border grid ${showRequests ? 'grid-cols-2' : 'grid-cols-1'}`}
       >
         <Link
           to="/"
@@ -162,7 +171,7 @@ export function PublicShell({
           <Home size={20} aria-hidden="true" />
           <span>Home</span>
         </Link>
-        <Link
+        {showRequests && <Link
           to="/request"
           className={`flex flex-col items-center justify-center py-2.5 font-label text-label-sm gap-0.5 ${
             isRequest ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
@@ -170,7 +179,7 @@ export function PublicShell({
         >
           <PlusSquare size={20} aria-hidden="true" />
           <span>Request APK</span>
-        </Link>
+        </Link>}
       </nav>
     </div>
   );

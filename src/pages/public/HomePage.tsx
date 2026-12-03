@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BrainCircuit, PackageOpen, Search } from 'lucide-react';
 import type { ApkWithLatest } from '../../types';
-import { getPublishedApks } from '../../services/apiService';
+import { getPublishedApks, getSiteSettings, type SiteSettings } from '../../services/apiService';
 import { filterApksByQuery } from '../../utils/apkRules';
 import { PublicShell } from '../../components/layout/PublicShell';
 import { ApkCard } from '../../components/apk/ApkCard';
@@ -14,6 +14,7 @@ export function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [advisorOpen, setAdvisorOpen] = useState(false);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings | null>(null);
 
   const loadApks = async () => {
     setLoading(true);
@@ -30,6 +31,10 @@ export function HomePage() {
 
   useEffect(() => {
     loadApks();
+    getSiteSettings().then((settings) => {
+      setSiteSettings(settings);
+      document.title = settings.site_name;
+    }).catch(() => undefined);
   }, []);
 
   const filteredApks = useMemo(() => filterApksByQuery(apks, searchQuery), [apks, searchQuery]);
@@ -53,10 +58,10 @@ export function HomePage() {
           <div className="max-w-3xl mx-auto md:text-center flex flex-col md:items-center gap-md">
             <div className="flex flex-col gap-xs">
               <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
-                Download Trusted APKs — Fast &amp; Free
+                {siteSettings?.tagline || 'Download Trusted APKs — Fast & Free'}
               </h1>
               <p className="font-body text-body-sm md:text-body-md text-text-secondary md:max-w-prose text-pretty">
-                Browse our curated collection of APKs. Always updated, always safe.
+                {siteSettings?.description || 'Browse our curated collection of APKs. Always updated, always safe.'}
               </p>
             </div>
 
