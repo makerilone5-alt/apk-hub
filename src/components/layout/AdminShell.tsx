@@ -5,7 +5,7 @@ import {
   CloudUpload,
   Inbox,
   Download,
-  LayoutDashboard,
+  LayoutControl Panel,
   LayoutGrid,
   LogOut,
   Menu,
@@ -35,7 +35,7 @@ export function AdminShell({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleLogout = async () => {
+  const handleLogout Karein = async () => {
     await logout();
     navigate('/');
   };
@@ -43,44 +43,44 @@ export function AdminShell({
   const navItems = [
     {
       key: 'dashboard' as const,
-      label: 'Dashboard',
+      label: 'Control Panel',
       to: '/admin/dashboard',
-      icon: LayoutDashboard,
+      icon: LayoutControl Panel,
     },
     {
       key: 'upload' as const,
-      label: 'Upload APK',
+      label: 'APK Upload Karein',
       to: '/admin/upload',
       icon: CloudUpload,
     },
     {
       key: 'manage' as const,
-      label: 'Manage APKs',
+      label: 'APKs Manage Karein',
       to: '/admin/dashboard#apks',
       icon: LayoutGrid,
     },
     {
       key: 'settings' as const,
-      label: 'Website Settings',
+      label: 'Website Ki Settings',
       to: '/admin/settings',
       icon: Settings,
     },
     {
       key: 'downloads' as const,
-      label: 'Download Names',
+      label: 'Download Karne Walon Ke Naam',
       to: '/admin/downloads',
       icon: Download,
     },
     {
       key: 'requests' as const,
-      label: 'Requests',
+      label: 'Darkhwastein',
       to: '/admin/requests',
       icon: Inbox,
     },
   ];
 
   const renderNavLinks = (onNavigate?: () => void) => (
-    <nav aria-label="Admin navigation" className="flex flex-col gap-xs">
+    <nav aria-label="Admin Menu" className="flex flex-col gap-xs">
       {navItems.map((item) => {
         const IconComp = item.icon;
         const isActive =
@@ -123,11 +123,11 @@ export function AdminShell({
 
         <button
           type="button"
-          onClick={handleLogout}
+          onClick={handleLogout Karein}
           className="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg transition-colors duration-state-change cursor-pointer"
         >
           <LogOut size={20} aria-hidden="true" />
-          <span>Logout</span>
+          <span>Logout Karein</span>
         </button>
       </aside>
 
@@ -137,7 +137,7 @@ export function AdminShell({
           {mobileBackTo ? (
             <Link
               to={mobileBackTo}
-              aria-label="Go back"
+              aria-label="Wapas Jayein"
               className="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary shrink-0"
             >
               <ArrowLeft size={20} />
@@ -146,7 +146,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Open admin menu"
+              aria-label="Admin Menu Kholen"
               className="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary shrink-0 cursor-pointer"
             >
               <Menu size={20} />
@@ -164,7 +164,7 @@ export function AdminShell({
             to="/admin/upload"
             className="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm shrink-0"
           >
-            + Upload
+            + Upload Karein
           </Link>
         )}
       </header>
@@ -194,7 +194,7 @@ export function AdminShell({
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  aria-label="Close menu"
+                  aria-label="Menu Band Karein"
                   className="text-text-secondary p-1 cursor-pointer"
                 >
                   <X size={20} />
@@ -205,11 +205,11 @@ export function AdminShell({
 
             <button
               type="button"
-              onClick={handleLogout}
+              onClick={handleLogout Karein}
               className="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg cursor-pointer"
             >
               <LogOut size={20} aria-hidden="true" />
-              <span>Logout</span>
+              <span>Logout Karein</span>
             </button>
           </aside>
         </div>
