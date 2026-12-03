@@ -17,8 +17,8 @@ interface AiThinkingAdvisorModalProps {
 export function AiThinkingAdvisorModal({
   open,
   onClose,
-  title = 'APK Compatibility & Safety Advisor',
-  placeholder = 'Ask a complex question about Android version compatibility, permissions, or troubleshooting...',
+  title = 'APK Compatibility aur Safety Mashwara',
+  placeholder = 'Android version compatibility, permissions ya kisi maslay ke bare mein sawal likhein...',
   context,
   mode = 'public-advisor',
   suggestedQueries = [],
