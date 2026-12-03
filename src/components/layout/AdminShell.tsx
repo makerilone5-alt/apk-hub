@@ -35,7 +35,7 @@ export function AdminShell({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleLogout Karein = async () => {
+  const handleLogout = async () => {
     await logout();
     navigate('/');
   };
@@ -123,7 +123,7 @@ export function AdminShell({
 
         <button
           type="button"
-          onClick={handleLogout Karein}
+          onClick={handleLogout}
           className="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg transition-colors duration-state-change cursor-pointer"
         >
           <LogOut size={20} aria-hidden="true" />
@@ -205,7 +205,7 @@ export function AdminShell({
 
             <button
               type="button"
-              onClick={handleLogout Karein}
+              onClick={handleLogout}
               className="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg cursor-pointer"
             >
               <LogOut size={20} aria-hidden="true" />
