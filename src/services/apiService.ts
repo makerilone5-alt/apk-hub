@@ -346,34 +346,98 @@ export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
   promise: Promise<{ file_url: string; storage_path: string; file_name: string; file_size_mb: number }>;
   abort: () => void;
 } {
-  let cancelled = false;
+  const controller = new AbortController();
   const promise = (async () => {
     await requireAdmin();
-    if (cancelled) throw new Error('Upload cancelled.');
+    if (file.size > 500 * 1024 * 1024) throw new Error('APK exceeds the website 500 MB upload limit.');
     const db = client();
-    const { data, error: sessionError } = await db.auth.getSession();
+    const { data: sessionData, error: sessionError } = await db.auth.getSession();
     throwIfError(sessionError);
-    if (!data.session?.access_token) throw new Error('Please sign in before uploading an APK.');
+    const accessToken = sessionData.session?.access_token;
+    if (!accessToken) throw new Error('Please sign in before uploading an APK.');
 
     const storagePath = 'apks/' + crypto.randomUUID() + '/' + safeFileName(file.name);
-    onProgress(1);
-    // Use the official Supabase Storage client rather than a hand-built XHR URL.
-    // The SDK handles URL encoding, auth headers, and Storage API error responses.
-    const { error } = await db.storage.from('apk-files').upload(storagePath, file, {
-      cacheControl: '3600',
-      contentType: 'application/vnd.android.package-archive',
-      upsert: false,
+    const projectUrl = import.meta.env.VITE_SUPABASE_URL as string;
+    if (!projectUrl) throw new Error('Supabase URL is missing from the website configuration.');
+    const parsedUrl = new URL(projectUrl);
+    const storageOrigin = parsedUrl.hostname.endsWith('.supabase.co')
+      ? 'https://' + parsedUrl.hostname.replace('.supabase.co', '.storage.supabase.co')
+      : parsedUrl.origin;
+    const endpoint = storageOrigin + '/storage/v1/upload/resumable';
+    const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+    const authHeaders = {
+      apikey: anonKey,
+      Authorization: 'Bearer ' + accessToken,
+      'Tus-Resumable': '1.0.0',
+    };
+    const encodeMetadata = (value: string) => {
+      const bytes = new TextEncoder().encode(value);
+      let binary = '';
+      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+      return btoa(binary);
+    };
+    const metadata = [
+      ['bucketName', 'apk-files'],
+      ['objectName', storagePath],
+      ['contentType', 'application/vnd.android.package-archive'],
+      ['cacheControl', '3600'],
+    ].map(([key, value]) => key + ' ' + encodeMetadata(value)).join(',');
+
+    onProgress(0);
+    const createResponse = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        ...authHeaders,
+        'Upload-Length': String(file.size),
+        'Upload-Metadata': metadata,
+        'x-upsert': 'false',
+      },
+      signal: controller.signal,
     });
-    if (cancelled) {
-      await db.storage.from('apk-files').remove([storagePath]);
-      throw new Error('Upload cancelled.');
+    if (!createResponse.ok) {
+      const detail = await createResponse.text().catch(() => '');
+      throw new Error('Supabase could not start the resumable APK upload (' + createResponse.status + '): ' + (detail || createResponse.statusText));
     }
-    if (error) {
-      const message = error.message || 'Storage upload failed.';
-      if (/fetch|network|failed to fetch|load failed/i.test(message)) {
-        throw new Error('Storage connection failed. Check mobile internet/VPN and try again. If the APK is large, use a stable Wi-Fi connection. Details: ' + message);
+    const location = createResponse.headers.get('Location');
+    if (!location) throw new Error('Supabase started the upload but did not return an upload URL.');
+    const uploadUrl = new URL(location, endpoint).toString();
+    const chunkSize = 6 * 1024 * 1024;
+    let offset = 0;
+    while (offset < file.size) {
+      if (controller.signal.aborted) throw new Error('Upload cancelled.');
+      const chunk = file.slice(offset, Math.min(offset + chunkSize, file.size));
+      try {
+        const response = await fetch(uploadUrl, {
+          method: 'PATCH',
+          headers: {
+            ...authHeaders,
+            'Upload-Offset': String(offset),
+            'Content-Type': 'application/offset+octet-stream',
+          },
+          body: chunk,
+          signal: controller.signal,
+        });
+        if (!response.ok) {
+          const detail = await response.text().catch(() => '');
+          throw new Error('Supabase rejected an APK upload chunk (' + response.status + '): ' + (detail || response.statusText));
+        }
+        const nextOffset = Number(response.headers.get('Upload-Offset'));
+        offset = Number.isFinite(nextOffset) && nextOffset > offset ? nextOffset : offset + chunk.size;
+      } catch (error) {
+        if (controller.signal.aborted) throw new Error('Upload cancelled.');
+        // A connection can drop after the server accepted a chunk. Ask the server
+        // for its committed offset before retrying, so bytes are never duplicated.
+        const head = await fetch(uploadUrl, {
+          method: 'HEAD',
+          headers: authHeaders,
+          signal: controller.signal,
+        });
+        if (!head.ok) throw error;
+        const committedOffset = Number(head.headers.get('Upload-Offset'));
+        if (!Number.isFinite(committedOffset) || committedOffset < offset || committedOffset > file.size) throw error;
+        offset = committedOffset;
       }
-      throw new Error('Supabase Storage rejected the APK: ' + message);
+      onProgress(Math.min(99, Math.round((offset / file.size) * 100)));
     }
     onProgress(100);
     return {
@@ -383,7 +447,7 @@ export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
       file_size_mb: Math.max(0.1, Number((file.size / (1024 * 1024)).toFixed(2))),
     };
   })();
-  return { promise, abort: () => { cancelled = true; } };
+  return { promise, abort: () => controller.abort() };
 }
 export async function uploadIconFile(file: File): Promise<{ icon_url: string; icon_storage_path: string }> {
   await requireAdmin();
