@@ -417,14 +417,14 @@ export function ApkDetailPage() {
       </main>
 
       {pendingDownload && apk && createPortal(
-        <div style={{position:'fixed',inset:0,zIndex:100000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px',background:'rgba(15,23,42,.65)',boxSizing:'border-box'}} role="dialog" aria-modal="true" aria-labelledby="download-name-title">
+        <div style={{position:'fixed',inset:0,zIndex:100000,display:'grid',placeItems:'center',padding:'16px',background:'rgba(15,23,42,.65)',boxSizing:'border-box',writingMode:'horizontal-tb',direction:'rtl'}} role="dialog" aria-modal="true" aria-labelledby="download-name-title">
           <form onSubmit={(event) => {
             event.preventDefault();
             if (visitorName.trim().length < 2) { setNameError('براہِ کرم اپنا نام درج کریں۔'); return; }
             const pending = pendingDownload;
             setPendingDownload(null);
             void completeVersionDownload(pending.version, pending.source);
-          }} style={{display:'flex',flexDirection:'column',gap:'16px',width:'min(420px, calc(100vw - 32px))',minWidth:0,maxHeight:'calc(100vh - 32px)',overflowY:'auto',boxSizing:'border-box',padding:'24px',background:'#fff',color:'#0f172a',border:'1px solid #e2e8f0',borderRadius:'16px',boxShadow:'0 24px 60px rgba(0,0,0,.28)'}}>
+          }} style={{display:'flex',flexDirection:'column',flexShrink:0,gap:'16px',width:'420px',maxWidth:'calc(100vw - 32px)',minWidth:'280px',maxHeight:'calc(100vh - 32px)',overflowY:'auto',boxSizing:'border-box',padding:'24px',background:'#fff',color:'#0f172a',border:'1px solid #e2e8f0',borderRadius:'16px',boxShadow:'0 24px 60px rgba(0,0,0,.28)',writingMode:'horizontal-tb',direction:'rtl'}}>
             <div>
               <h2 id="download-name-title" style={{fontSize:'20px',fontWeight:700,lineHeight:1.35,margin:0,color:'#0f172a'}}>ڈاؤن لوڈ سے پہلے اپنا نام لکھیں</h2>
               <p style={{fontSize:'14px',lineHeight:1.5,margin:'8px 0 0',color:'#475569'}}>{apk.name} ڈاؤن لوڈ کرنے کے لیے نام درج کریں۔</p>
