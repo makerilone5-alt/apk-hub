@@ -42,7 +42,7 @@ export function RequestApkPage() {
       });
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setError(err instanceof Error ? err.message : 'Kuch masla ho gaya. Dobara koshish karein.');
     } finally {
       setSubmitting(false);
     }
@@ -63,10 +63,10 @@ export function RequestApkPage() {
         <div className="w-full max-w-[560px] bg-surface border border-border rounded-xl p-md md:p-xl shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
           <div className="mb-lg">
             <h1 className="font-headline text-headline-md md:text-headline-lg text-text-primary">
-              Request an APK
+              APK ki darkhwast bhejein
             </h1>
             <p className="font-body text-body-sm md:text-body-md text-text-secondary mt-1.5 text-pretty">
-              Can&apos;t find what you&apos;re looking for? Let us know and we&apos;ll try to add it.
+              Apni APK nahi mil rahi? Humein batayein, hum shamil karne ki koshish karein ge.
             </p>
           </div>
 
@@ -76,17 +76,17 @@ export function RequestApkPage() {
                 <CheckCircle2 size={30} aria-hidden="true" />
               </div>
               <h2 className="font-headline text-title-md md:text-headline-sm text-text-primary">
-                Request sent! We&apos;ll review it soon.
+                Darkhwast bhej di gayi! Hum jald iska jaiza lein ge.
               </h2>
               <p className="font-body text-body-sm text-text-secondary">
-                Our team checks new APK requests daily.
+                Hamari team rozana nayi APK darkhwaston ko check karti hai.
               </p>
               <button
                 type="button"
                 onClick={handleReset}
                 className="mt-sm px-5 py-2.5 rounded-lg border border-border text-text-primary hover:bg-surface-dim font-label text-label-lg cursor-pointer"
               >
-                Send Another Request
+                Mazeed darkhwast bhejein
               </button>
             </div>
           ) : (
@@ -99,20 +99,20 @@ export function RequestApkPage() {
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-lg text-text-primary">
-                  App Name <span className="text-error">*</span>
+                  App ka naam <span className="text-error">*</span>
                 </span>
                 <input
                   type="text"
                   required
                   value={appName}
                   onChange={(e) => setAppName(e.target.value)}
-                  placeholder="e.g. Nova Launcher Prime"
+                  placeholder="Misal: Nova Launcher Prime"
                   className="w-full rounded-lg border border-border bg-surface px-3.5 md:px-4 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-lg text-text-primary">App Category</span>
+                <span className="font-label text-label-lg text-text-primary">App ki category</span>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
@@ -128,8 +128,8 @@ export function RequestApkPage() {
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-lg text-text-primary">
-                  Play Store / App Store Link{' '}
-                  <span className="text-text-muted font-normal">(Optional)</span>
+                  Play Store / App Store ka link{' '}
+                  <span className="text-text-muted font-normal">(Zaroori nahi)</span>
                 </span>
                 <input
                   type="url"
@@ -142,15 +142,15 @@ export function RequestApkPage() {
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-lg text-text-primary">
-                  Your Message / Notes{' '}
-                  <span className="text-text-muted font-normal">(Optional)</span>
+                  Aap ka paigham / tafseel{' '}
+                  <span className="text-text-muted font-normal">(Zaroori nahi)</span>
                 </span>
                 <textarea
                   rows={4}
                   maxLength={300}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Tell us which version or features you need..."
+                  placeholder="Batayein aap ko kaunsa version ya features chahiye..."
                   className="w-full rounded-lg border border-border bg-surface px-3.5 md:px-4 py-2.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
                 <span className="font-label text-label-sm text-text-muted text-right tabular-nums">
@@ -164,7 +164,7 @@ export function RequestApkPage() {
                 disabled={!appName.trim()}
                 className="w-full mt-sm py-3"
               >
-                Send Request
+                Darkhwast bhejein
               </Button>
             </form>
           )}
