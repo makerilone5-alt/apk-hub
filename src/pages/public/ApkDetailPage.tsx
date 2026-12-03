@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { BrainCircuit, ChevronDown, ChevronRight, Download, ExternalLink, Share2 } from 'lucide-react';
 import type { ApkVersion, ApkWithLatest } from '../../types';
-import { getApkById, incrementDownloadCount } from '../../services/apiService';
+import { getApkById, incrementDownloadCount, recordApkDownload } from '../../services/apiService';
 import { PublicShell } from '../../components/layout/PublicShell';
 import { ApkIcon } from '../../components/apk/ApkIcon';
 import { ApkDownloadCard } from '../../components/apk/ApkDownloadCard';
@@ -74,6 +74,13 @@ export function ApkDetailPage() {
     if (!targetUrl) return;
 
     setDownloading(true);
+    try {
+      await recordApkDownload({ visitor_name: visitorName.trim(), apk_id: apk.id, version_id: version.id, source });
+    } catch (err) {
+      setDownloading(false);
+      setError(err instanceof Error ? err.message : 'نام محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔');
+      return;
+    }
     // Optimistically update counts
     setApk((prev) => (prev ? { ...prev, total_downloads: prev.total_downloads + 1 } : prev));
     setVersions((prev) =>
