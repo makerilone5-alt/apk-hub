@@ -1,7 +1,12 @@
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+interface WorkersAI {
+  run(
+    model: string,
+    input: { messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>; max_tokens?: number; temperature?: number }
+  ): Promise<{ response?: string }>;
+}
 
 interface Env {
-  GEMINI_API_KEY?: string;
+  AI?: WorkersAI;
   VITE_SUPABASE_URL?: string;
   VITE_SUPABASE_ANON_KEY?: string;
 }
@@ -18,7 +23,7 @@ async function isAdmin(request: Request, env: Env): Promise<boolean> {
   const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
   if (!token || !env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) return false;
 
-  const base = env.VITE_SUPABASE_URL.replace(/\/$/, '');
+  const base = env.VITE_SUPABASE_URL.replace(/\\/$/, '');
   const headers = {
     apikey: env.VITE_SUPABASE_ANON_KEY,
     authorization: 'Bearer ' + token,
@@ -42,43 +47,42 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   try {
     input = await request.json() as typeof input;
   } catch {
-    return json({ error: 'Invalid JSON request.' }, 400);
+    return json({ error: 'Darkhwast samajh nahi aayi. Dobara koshish karein.' }, 400);
   }
 
   const query = typeof input.query === 'string' ? input.query.trim() : '';
   const context = typeof input.context === 'string' ? input.context.trim() : '';
   const mode = input.mode === 'admin-triage' ? 'admin-triage' : 'public-advisor';
 
-  if (!query) return json({ error: 'Please enter a question or prompt to analyze.' }, 400);
+  if (!query) return json({ error: 'Barah-e-karam apna sawal likhein.' }, 400);
   if (query.length > 6000 || context.length > 12000) {
-    return json({ error: 'The question or context is too long.' }, 413);
+    return json({ error: 'Sawal ya tafseel bohat lambi hai. Mukhtasar karein.' }, 413);
   }
   if (mode === 'admin-triage' && !(await isAdmin(request, env))) {
-    return json({ error: 'Administrator access is required for release triage.' }, 401);
+    return json({ error: 'Is feature ke liye Admin access zaroori hai.' }, 401);
   }
-  if (!env.GEMINI_API_KEY) {
-    return json({ error: 'AI advisor is not configured yet. Add GEMINI_API_KEY as a Cloudflare Pages secret.' }, 503);
+  if (!env.AI) {
+    return json({ error: 'Cloudflare AI abhi connect nahi hua. Pages Settings mein Workers AI binding ka naam AI hona chahiye.' }, 503);
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
     const systemInstruction = mode === 'admin-triage'
-      ? 'You are a senior Android release engineer assisting the Uakasha APK Hub administrator. Provide structured analysis of APK metadata, changelogs, compatibility risks, permissions hygiene, and request prioritization. Be accurate and actionable.'
-      : 'You are an Android APK compatibility and safety advisor for Uakasha APK Hub. Explain compatibility, permissions, installation troubleshooting, and catalog recommendations. Never claim an APK is safe without verifiable evidence.';
-    const prompt = context ? 'Catalog / APK Context:\n' + context + '\n\nUser Query:\n' + query : query;
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-carbon',
-      contents: prompt,
-      config: {
-        systemInstruction,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
-      },
+      ? 'You are APK Hub ka senior Android release assistant. Hamesha Roman Urdu (Urdu written in Latin letters) mein jawab dein. APK metadata, changelog, Android compatibility, permissions aur request priority ka structured aur practical jaiza dein. Sirf diye gaye facts par bharosa karein; ghaRhi hui maloomat na dein.'
+      : 'Aap APK Hub ke customer support AI assistant hain. Hamesha Roman Urdu (Urdu written in Latin letters) mein jawab dein, chahe user Urdu script mein likhe. APK descriptions, Android compatibility, installation, permissions aur troubleshooting samjhayen. Kisi APK ko verified ya safe tab tak na kahein jab tak saboot mojood na ho. Catalog mein na hone wali APK ya download link invent na karein. Jawab sada, mukhtasar aur madadgar rakhein.';
+    const userPrompt = (context ? 'APK Hub ka context:\\n' + context + '\\n\\n' : '') + 'User ka sawal:\\n' + query;
+    const result = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
+      messages: [
+        { role: 'system', content: systemInstruction },
+        { role: 'user', content: userPrompt },
+      ],
+      max_tokens: 900,
+      temperature: 0.35,
     });
-    const answer = response.text?.trim();
-    if (!answer) return json({ error: 'The AI model returned an empty response. Please try again.' }, 502);
-    return json({ answer, model: 'gemini-4-carbon', thinkingLevel: 'HIGH' });
+    const answer = result?.response?.trim();
+    if (!answer) return json({ error: 'AI se jawab nahi mila. Dobara koshish karein.' }, 502);
+    return json({ answer, model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', provider: 'Cloudflare Workers AI' });
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'AI analysis failed.';
-    return json({ error: message }, 502);
+    const message = error instanceof Error ? error.message : 'Cloudflare AI request fail ho gayi.';
+    return json({ error: 'Cloudflare AI ka jawab nahi aa saka: ' + message }, 502);
   }
 }
