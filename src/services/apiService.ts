@@ -346,52 +346,44 @@ export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
   promise: Promise<{ file_url: string; storage_path: string; file_name: string; file_size_mb: number }>;
   abort: () => void;
 } {
-  const db = client();
-  const xhr = new XMLHttpRequest();
-  const promise = new Promise<{ file_url: string; storage_path: string; file_name: string; file_size_mb: number }>((resolve, reject) => {
-    void (async () => {
-      try {
-        await requireAdmin();
-        const { data, error } = await db.auth.getSession();
-        throwIfError(error);
-        if (!data.session?.access_token) throw new Error('Please sign in before uploading an APK.');
-        const storagePath = 'apks/' + crypto.randomUUID() + '/' + safeFileName(file.name);
-        const baseUrl = (import.meta.env.VITE_SUPABASE_URL as string).replace(/\/$/, '');
-        const apiKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
-        const encodedPath = storagePath.split('/').map(encodeURIComponent).join('/');
-        xhr.open('POST', baseUrl + '/storage/v1/object/apk-files/' + encodedPath);
-        xhr.setRequestHeader('apikey', apiKey);
-        xhr.setRequestHeader('Authorization', 'Bearer ' + data.session.access_token);
-        xhr.setRequestHeader('Content-Type', file.type || 'application/vnd.android.package-archive');
-        xhr.setRequestHeader('x-upsert', 'false');
-        xhr.setRequestHeader('cache-control', 'max-age=3600');
-        xhr.upload.onprogress = (event) => {
-          if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
-        };
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) {
-            resolve({
-              file_url: publicFileUrl(storagePath), storage_path: storagePath, file_name: file.name,
-              file_size_mb: Math.max(0.1, Number((file.size / (1024 * 1024)).toFixed(2))),
-            });
-            return;
-          }
-          let message = 'APK upload failed (' + xhr.status + ').';
-          try {
-            const body = JSON.parse(xhr.responseText);
-            message = body.message || body.error || message;
-          } catch { /* Keep HTTP status. */ }
-          reject(new Error(message));
-        };
-        xhr.onerror = () => reject(new Error('Network error during APK upload.'));
-        xhr.onabort = () => reject(new Error('Upload cancelled.'));
-        xhr.send(file);
-      } catch (error) {
-        reject(error instanceof Error ? error : new Error('Unable to start APK upload.'));
+  let cancelled = false;
+  const promise = (async () => {
+    await requireAdmin();
+    if (cancelled) throw new Error('Upload cancelled.');
+    const db = client();
+    const { data, error: sessionError } = await db.auth.getSession();
+    throwIfError(sessionError);
+    if (!data.session?.access_token) throw new Error('Please sign in before uploading an APK.');
+
+    const storagePath = 'apks/' + crypto.randomUUID() + '/' + safeFileName(file.name);
+    onProgress(1);
+    // Use the official Supabase Storage client rather than a hand-built XHR URL.
+    // The SDK handles URL encoding, auth headers, and Storage API error responses.
+    const { error } = await db.storage.from('apk-files').upload(storagePath, file, {
+      cacheControl: '3600',
+      contentType: 'application/vnd.android.package-archive',
+      upsert: false,
+    });
+    if (cancelled) {
+      await db.storage.from('apk-files').remove([storagePath]);
+      throw new Error('Upload cancelled.');
+    }
+    if (error) {
+      const message = error.message || 'Storage upload failed.';
+      if (/fetch|network|failed to fetch|load failed/i.test(message)) {
+        throw new Error('Storage connection failed. Check mobile internet/VPN and try again. If the APK is large, use a stable Wi-Fi connection. Details: ' + message);
       }
-    })();
-  });
-  return { promise, abort: () => xhr.abort() };
+      throw new Error('Supabase Storage rejected the APK: ' + message);
+    }
+    onProgress(100);
+    return {
+      file_url: publicFileUrl(storagePath),
+      storage_path: storagePath,
+      file_name: file.name,
+      file_size_mb: Math.max(0.1, Number((file.size / (1024 * 1024)).toFixed(2))),
+    };
+  })();
+  return { promise, abort: () => { cancelled = true; } };
 }
 export async function uploadIconFile(file: File): Promise<{ icon_url: string; icon_storage_path: string }> {
   await requireAdmin();
