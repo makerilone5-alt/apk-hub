@@ -227,37 +227,41 @@ export function AdminUploadApkPage() {
 
             {sourceTab === 'file' ? (
               <div className="flex flex-col gap-md">
-                <label
+                <div
                   onDragOver={(e) => {
                     e.preventDefault();
                     setDragging(true);
                   }}
                   onDragLeave={() => setDragging(false)}
                   onDrop={handleDrop}
-                  className={`border-2 border-dashed rounded-xl p-lg md:p-xl text-center flex flex-col items-center gap-sm cursor-pointer transition-colors duration-state-change ${
+                  className={`border-2 border-dashed rounded-xl p-lg md:p-xl text-center flex flex-col items-center gap-sm transition-colors duration-state-change ${
                     dragging
                       ? 'border-primary bg-primary-soft'
-                      : 'border-border hover:border-primary bg-surface-dim'
+                      : 'border-border bg-surface-dim'
                   }`}
                 >
                   <CloudUpload size={36} className="text-primary" aria-hidden="true" />
                   <p className="font-title text-body-sm md:text-title-md font-semibold text-text-primary">
-                    Drag APK file here or click to browse
+                    Select an APK from your phone or computer
                   </p>
                   <p className="font-body text-label-sm md:text-body-sm text-text-secondary">
-                    Accepts .apk only · Up to 500 MB
+                    APK files only · Maximum 500 MB
                   </p>
                   <input
                     type="file"
-                    accept=".apk"
-                    className="hidden"
+                    accept=".apk,application/vnd.android.package-archive,application/octet-stream"
+                    disabled={uploadingApk}
+                    className="block w-full max-w-sm text-sm text-text-primary file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-4 file:py-2.5 file:font-label file:text-on-primary disabled:opacity-50"
                     onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) handleApkFileSelected(f);
-                      e.target.value = '';
+                      const selectedFile = e.currentTarget.files?.[0];
+                      if (selectedFile) void handleApkFileSelected(selectedFile);
+                      e.currentTarget.value = '';
                     }}
                   />
-                </label>
+                  <p className="font-body text-label-sm text-text-secondary">
+                    You can also drag and drop the APK here on a computer.
+                  </p>
+                </div>
 
                 {uploadError && (
                   <p className="font-body text-body-sm text-error">{uploadError}</p>
