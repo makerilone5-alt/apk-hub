@@ -30,3 +30,11 @@ using (exists(select 1 from public.admin_users au where au.user_id=(select auth.
 
 drop policy if exists "Public can submit apk requests" on public.apk_requests;
 create policy "Public can submit apk requests" on public.apk_requests for insert to anon with check(true);
+
+-- Public read policies apply only to anon; authenticated reads are covered by the
+-- combined published-or-admin policies above.
+drop policy if exists "Public read published apks" on public.apks;
+create policy "Public read published apks" on public.apks for select to anon using(is_published=true);
+drop policy if exists "Public read published versions" on public.apk_versions;
+create policy "Public read published versions" on public.apk_versions for select to anon
+using(is_published=true and exists(select 1 from public.apks a where a.id=apk_versions.apk_id and a.is_published=true));
