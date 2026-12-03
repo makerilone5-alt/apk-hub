@@ -23,6 +23,9 @@ export function ApkDetailPage() {
   const [downloading, setDownloading] = useState(false);
   const [mobileVersionsOpen, setMobileVersionsOpen] = useState(false);
   const [advisorOpen, setAdvisorOpen] = useState(false);
+  const [pendingDownload, setPendingDownload] = useState<{ version: ApkVersion; source: 'file' | 'drive' } | null>(null);
+  const [visitorName, setVisitorName] = useState('');
+  const [nameError, setNameError] = useState('');
 
   useEffect(() => {
     if (!id) return;
@@ -58,7 +61,13 @@ export function ApkDetailPage() {
   const latestVersion =
     versions.find((v) => v.is_latest) || apk?.latest_version || versions[0] || null;
 
-  const triggerVersionDownload = async (version: ApkVersion, source: 'file' | 'drive') => {
+  const triggerVersionDownload = (version: ApkVersion, source: 'file' | 'drive') => {
+    setVisitorName('');
+    setNameError('');
+    setPendingDownload({ version, source });
+  };
+
+  const completeVersionDownload = async (version: ApkVersion, source: 'file' | 'drive') => {
     if (!apk) return;
     const targetUrl = source === 'drive' ? version.drive_url : version.file_url;
     if (!targetUrl) return;
@@ -406,6 +415,29 @@ export function ApkDetailPage() {
         )}
       </main>
 
+      {pendingDownload && apk && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="download-name-title">
+          <form onSubmit={(event) => {
+            event.preventDefault();
+            if (visitorName.trim().length < 2) { setNameError('براہِ کرم اپنا نام درج کریں۔'); return; }
+            const pending = pendingDownload;
+            setPendingDownload(null);
+            void completeVersionDownload(pending.version, pending.source);
+          }} className="w-full max-w-md bg-surface rounded-2xl border border-border shadow-2xl p-6 flex flex-col gap-4">
+            <div>
+              <h2 id="download-name-title" className="font-headline text-headline-sm text-text-primary">ڈاؤن لوڈ سے پہلے اپنا نام لکھیں</h2>
+              <p className="mt-1 text-sm text-text-secondary">{apk.name} ڈاؤن لوڈ کرنے کے لیے نام درج کریں۔</p>
+            </div>
+            <label className="text-sm font-medium text-text-primary" htmlFor="visitor-download-name">آپ کا نام</label>
+            <input id="visitor-download-name" autoFocus maxLength={80} value={visitorName} onChange={(event) => { setVisitorName(event.target.value); setNameError(''); }} placeholder="اپنا نام لکھیں" className="w-full rounded-lg border border-border bg-surface px-3 py-3 text-text-primary" />
+            {nameError && <p className="text-sm text-error">{nameError}</p>}
+            <div className="flex gap-2 justify-end">
+              <button type="button" onClick={() => setPendingDownload(null)} className="px-4 py-2 rounded-lg border border-border text-text-primary">منسوخ</button>
+              <button type="submit" className="px-4 py-2 rounded-lg bg-primary text-on-primary font-semibold">آگے بڑھیں اور ڈاؤن لوڈ کریں</button>
+            </div>
+          </form>
+        </div>
+      )}
       {apk && (
         <AiThinkingAdvisorModal
           open={advisorOpen}
