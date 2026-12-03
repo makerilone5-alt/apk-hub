@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Home, Menu, PlusSquare, ShieldCheck, Smartphone, X } from 'lucide-react';
 import { getSiteSettings, type SiteSettings } from '../../services/apiService';
 import { AiChatWidget } from '../apk/AiChatWidget';
+import { PwaInstallButton } from './PwaInstallButton';
 
 interface PublicShellProps {
   children: ReactNode;
@@ -66,6 +67,7 @@ export function PublicShell({
             >
               APK Ki Darkhwast
             </Link>}
+            <PwaInstallButton />
             <Link
               to="/admin/login"
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-label text-label-lg text-on-primary shadow-sm hover:opacity-90 transition-opacity"
@@ -102,6 +104,8 @@ export function PublicShell({
           </Link>
         )}
 
+        <div className="flex items-center gap-2 shrink-0">
+        <PwaInstallButton compact />
         {mobileRightAction ? (
           mobileRightAction
         ) : (
@@ -115,6 +119,7 @@ export function PublicShell({
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         )}
+        </div>
       </header>
 
       {/* Mobile Slide-down Menu */}
@@ -140,6 +145,7 @@ export function PublicShell({
           >
             APK Ki Darkhwast
           </Link>}
+          <div className="px-3 py-2"><PwaInstallButton /></div>
           <Link
             to="/admin/login"
             onClick={() => setMobileMenuOpen(false)}
