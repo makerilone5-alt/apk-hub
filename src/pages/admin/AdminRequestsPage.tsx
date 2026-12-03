@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BrainCircuit, Inbox } from 'lucide-react';
 import type { ApkRequest } from '../../types';
 import {
-  bulkDelete KareinRequests,
+  bulkDeleteRequests,
   deleteRequest,
   getAllRequests,
   updateRequestStatus,
@@ -22,7 +22,7 @@ export function AdminRequestsPage() {
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | 'new' | 'reviewed'>('all');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [deleteTarget, setDelete KareinTarget] = useState<ApkRequest | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<ApkRequest | null>(null);
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const { toast, showToast, dismissToast } = useToast();
 
@@ -54,7 +54,7 @@ export function AdminRequestsPage() {
     return requests.filter((r) => r.status === filter);
   }, [requests, filter]);
 
-  const handleMarkJaiza Liya Gaya = async (req: ApkRequest) => {
+  const handleMarkReviewed = async (req: ApkRequest) => {
     try {
       const updated = await updateRequestStatus(req.id, 'reviewed');
       setRequests((prev) => prev.map((r) => (r.id === req.id ? updated : r)));
@@ -64,7 +64,7 @@ export function AdminRequestsPage() {
     }
   };
 
-  const handleConfirmDelete Karein = async () => {
+  const handleConfirmDelete = async () => {
     if (!deleteTarget) return;
     try {
       await deleteRequest(deleteTarget.id);
@@ -74,21 +74,21 @@ export function AdminRequestsPage() {
         next.delete(deleteTarget.id);
         return next;
       });
-      showToast(`Delete Kareind request for ${deleteTarget.app_name}`, 'success');
-      setDelete KareinTarget(null);
+      showToast(`Deleted request for ${deleteTarget.app_name}`, 'success');
+      setDeleteTarget(null);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Delete Karein failed.', 'error');
     }
   };
 
-  const handleBulkDelete Karein = async () => {
+  const handleBulkDelete = async () => {
     if (selectedIds.size === 0) return;
     try {
       const ids = Array.from(selectedIds);
-      await bulkDelete KareinRequests(ids);
+      await bulkDeleteRequests(ids);
       setRequests((prev) => prev.filter((r) => !selectedIds.has(r.id)));
       setSelectedIds(new Set());
-      showToast(`Delete Kareind ${ids.length} selected request(s)`, 'success');
+      showToast(`Deleted ${ids.length} selected request(s)`, 'success');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Bulk delete failed.', 'error');
     }
@@ -156,7 +156,7 @@ export function AdminRequestsPage() {
             <button
               type="button"
               disabled={selectedIds.size === 0}
-              onClick={handleBulkDelete Karein}
+              onClick={handleBulkDelete}
               className="px-4 py-2 rounded-lg border border-error text-error hover:bg-error-bg font-label text-label-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               Delete Karein Selected{selectedIds.size > 0 ? ` (${selectedIds.size})` : ''}
@@ -310,7 +310,7 @@ export function AdminRequestsPage() {
                         {req.status === 'new' && (
                           <button
                             type="button"
-                            onClick={() => handleMarkJaiza Liya Gaya(req)}
+                            onClick={() => handleMarkReviewed(req)}
                             className="font-label text-label-sm text-primary hover:underline mr-3 cursor-pointer"
                           >
                             Mark Jaiza Liya Gaya
@@ -318,7 +318,7 @@ export function AdminRequestsPage() {
                         )}
                         <button
                           type="button"
-                          onClick={() => setDelete KareinTarget(req)}
+                          onClick={() => setDeleteTarget(req)}
                           className="font-label text-label-sm text-error hover:underline cursor-pointer"
                         >
                           Delete Karein
@@ -362,7 +362,7 @@ export function AdminRequestsPage() {
                     {req.status === 'new' && (
                       <button
                         type="button"
-                        onClick={() => handleMarkJaiza Liya Gaya(req)}
+                        onClick={() => handleMarkReviewed(req)}
                         className="flex-1 py-2 rounded-lg bg-primary-soft text-primary font-label text-label-sm cursor-pointer"
                       >
                         Mark Jaiza Liya Gaya
@@ -370,7 +370,7 @@ export function AdminRequestsPage() {
                     )}
                     <button
                       type="button"
-                      onClick={() => setDelete KareinTarget(req)}
+                      onClick={() => setDeleteTarget(req)}
                       className="px-3 py-2 rounded-lg border border-error text-error font-label text-label-sm cursor-pointer"
                     >
                       Delete Karein
@@ -386,7 +386,7 @@ export function AdminRequestsPage() {
       {/* Delete Karein Request Modal */}
       <Modal
         open={Boolean(deleteTarget)}
-        onClose={() => setDelete KareinTarget(null)}
+        onClose={() => setDeleteTarget(null)}
         title={`Delete Karein Request for ${deleteTarget?.app_name || 'App'}?`}
       >
         <p className="font-body text-body-sm text-text-secondary">
@@ -395,14 +395,14 @@ export function AdminRequestsPage() {
         <div className="flex items-center justify-end gap-sm pt-sm">
           <button
             type="button"
-            onClick={() => setDelete KareinTarget(null)}
+            onClick={() => setDeleteTarget(null)}
             className="px-4 py-2 rounded-lg border border-border font-label text-label-lg text-text-primary cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
-            onClick={handleConfirmDelete Karein}
+            onClick={handleConfirmDelete}
             className="px-4 py-2 rounded-lg bg-error text-on-primary font-label text-label-lg cursor-pointer"
           >
             Delete Karein
