@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { Download, RefreshCw } from 'lucide-react';
 import { AdminShell } from '../../components/layout/AdminShell';
 import { Spinner } from '../../components/ui/Spinner';
-import { Toast } from '../../components/ui/Toast';
-import { useToast } from '../../hooks/useToast';
 import { getApkDownloadLogs, type ApkDownloadLog } from '../../services/apiService';
 import { formatDate } from '../../utils/formatters';
 
@@ -11,7 +9,6 @@ export function AdminDownloadsPage() {
   const [logs, setLogs] = useState<ApkDownloadLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const { toast, showToast, dismissToast } = useToast();
 
   const load = async () => {
     setLoading(true);
@@ -71,7 +68,6 @@ export function AdminDownloadsPage() {
           )}
         </section>
       </div>
-      <Toast toast={toast} onDismiss={dismissToast}/>
     </AdminShell>
   );
 }
