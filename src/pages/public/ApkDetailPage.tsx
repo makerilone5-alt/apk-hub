@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
-import { BrainCircuit, ChevronDown, ChevronRight, Download, ExternalLink, Share2 } from 'lucide-react';
+import { BrainCircuit, ChevronDown, ChevronRight, Download Karein, ExternalLink, Share2 } from 'lucide-react';
 import type { ApkVersion, ApkWithLatest } from '../../types';
-import { getApkById, incrementDownloadCount, recordApkDownload } from '../../services/apiService';
+import { getApkById, incrementDownload KareinCount, recordApkDownload Karein } from '../../services/apiService';
 import { PublicShell } from '../../components/layout/PublicShell';
 import { ApkIcon } from '../../components/apk/ApkIcon';
-import { ApkDownloadCard } from '../../components/apk/ApkDownloadCard';
+import { ApkDownload KareinCard } from '../../components/apk/ApkDownload KareinCard';
 import { Badge } from '../../components/ui/Badge';
 import { Spinner } from '../../components/ui/Spinner';
 import { AiThinkingAdvisorModal } from '../../components/apk/AiThinkingAdvisorModal';
 import { formatDate, formatFileSize } from '../../utils/formatters';
 import { generateWhatsAppShareUrl } from '../../utils/whatsapp';
-import { buildGoogleDriveDownloadUrl } from '../../utils/apkRules';
+import { buildGoogleDriveDownload KareinUrl } from '../../utils/apkRules';
 
 export function ApkDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -21,10 +21,10 @@ export function ApkDetailPage() {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [downloading, setDownloading] = useState(false);
+  const [downloading, setDownload Kareining] = useState(false);
   const [mobileVersionsOpen, setMobileVersionsOpen] = useState(false);
   const [advisorOpen, setAdvisorOpen] = useState(false);
-  const [pendingDownload, setPendingDownload] = useState<{ version: ApkVersion; source: 'file' | 'drive' } | null>(null);
+  const [pendingDownload Karein, setPendingDownload Karein] = useState<{ version: ApkVersion; source: 'file' | 'drive' } | null>(null);
   const [visitorName, setVisitorName] = useState('');
   const [nameError, setNameError] = useState('');
 
@@ -43,7 +43,7 @@ export function ApkDetailPage() {
       })
       .catch((err) => {
         if (!active) return;
-        const msg = err instanceof Error ? err.message : 'Failed to load APK.';
+        const msg = err instanceof Error ? err.message : 'APK load nahi ho saki.';
         if (msg.toLowerCase().includes('not found')) {
           setNotFound(true);
         } else {
@@ -62,22 +62,22 @@ export function ApkDetailPage() {
   const latestVersion =
     versions.find((v) => v.is_latest) || apk?.latest_version || versions[0] || null;
 
-  const triggerVersionDownload = (version: ApkVersion, source: 'file' | 'drive') => {
+  const triggerVersionDownload Karein = (version: ApkVersion, source: 'file' | 'drive') => {
     setVisitorName('');
     setNameError('');
-    setPendingDownload({ version, source });
+    setPendingDownload Karein({ version, source });
   };
 
-  const completeVersionDownload = async (version: ApkVersion, source: 'file' | 'drive') => {
+  const completeVersionDownload Karein = async (version: ApkVersion, source: 'file' | 'drive') => {
     if (!apk) return;
     const targetUrl = source === 'drive' ? version.drive_url : version.file_url;
     if (!targetUrl) return;
 
-    setDownloading(true);
+    setDownload Kareining(true);
     try {
-      await recordApkDownload({ visitor_name: visitorName.trim(), apk_id: apk.id, version_id: version.id, source });
+      await recordApkDownload Karein({ visitor_name: visitorName.trim(), apk_id: apk.id, version_id: version.id, source });
     } catch (err) {
-      setDownloading(false);
+      setDownload Kareining(false);
       setError(err instanceof Error ? err.message : 'نام محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔');
       return;
     }
@@ -90,7 +90,7 @@ export function ApkDetailPage() {
     );
 
     try {
-      const updated = await incrementDownloadCount(version.id);
+      const updated = await incrementDownload KareinCount(version.id);
       setApk((prev) =>
         prev ? { ...prev, total_downloads: updated.total_downloads } : prev,
       );
@@ -100,14 +100,14 @@ export function ApkDetailPage() {
     } catch {
       // Keep optimistic count if background increment fails
     } finally {
-      setDownloading(false);
+      setDownload Kareining(false);
     }
 
     if (source === 'drive') {
       // Use the direct download endpoint so users do not land on Drive's preview page.
       // The Drive file must be shared as "Anyone with the link — Viewer".
-      const directDownloadUrl = buildGoogleDriveDownloadUrl(targetUrl) || targetUrl;
-      window.open(directDownloadUrl, '_blank', 'noopener,noreferrer');
+      const directDownload KareinUrl = buildGoogleDriveDownload KareinUrl(targetUrl) || targetUrl;
+      window.open(directDownload KareinUrl, '_blank', 'noopener,noreferrer');
     } else {
       const anchor = document.createElement('a');
       anchor.href = targetUrl;
@@ -142,7 +142,7 @@ export function ApkDetailPage() {
           <button
             type="button"
             onClick={handleShare}
-            aria-label="Share on WhatsApp"
+            aria-label="WhatsApp par share karein"
             className="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-secondary cursor-pointer shrink-0"
           >
             <Share2 size={18} aria-hidden="true" />
@@ -154,11 +154,11 @@ export function ApkDetailPage() {
         {loading ? (
           <div className="flex items-center justify-center py-2xl gap-sm text-text-secondary">
             <Spinner size={22} />
-            <span className="font-body text-body-md">Loading APK details...</span>
+            <span className="font-body text-body-md">APK ki tafseel load ho rahi hai...</span>
           </div>
         ) : notFound || !apk ? (
           <div className="bg-surface border border-border rounded-xl p-2xl text-center max-w-[32rem] mx-auto flex flex-col items-center gap-md">
-            <h1 className="font-headline text-headline-md text-text-primary">APK not found</h1>
+            <h1 className="font-headline text-headline-md text-text-primary">APK nahi mili</h1>
             <p className="font-body text-body-sm text-text-secondary">
               The APK you requested is unavailable or has been unpublished.
             </p>
@@ -175,9 +175,9 @@ export function ApkDetailPage() {
           </div>
         ) : (
           <>
-            {/* Desktop Breadcrumb */}
+            {/* Desktop Page ka rasta */}
             <nav
-              aria-label="Breadcrumb"
+              aria-label="Page ka rasta"
               className="hidden md:flex items-center gap-sm text-body-sm text-text-secondary mb-lg"
             >
               <Link to="/" className="hover:text-primary">
@@ -209,17 +209,17 @@ export function ApkDetailPage() {
                 </div>
               </section>
 
-              {/* Mobile Download Card (shown at top on mobile) */}
+              {/* Mobile Download Karein Card (shown at top on mobile) */}
               <div className="lg:hidden">
-                <ApkDownloadCard
+                <ApkDownload KareinCard
                   apk={apk}
                   latestVersion={latestVersion}
                   downloading={downloading}
-                  onDownloadSupabase={() =>
-                    latestVersion && triggerVersionDownload(latestVersion, 'file')
+                  onDownload KareinSupabase={() =>
+                    latestVersion && triggerVersionDownload Karein(latestVersion, 'file')
                   }
-                  onDownloadDrive={() =>
-                    latestVersion && triggerVersionDownload(latestVersion, 'drive')
+                  onDownload KareinDrive={() =>
+                    latestVersion && triggerVersionDownload Karein(latestVersion, 'drive')
                   }
                   onShareWhatsApp={handleShare}
                 />
@@ -260,7 +260,7 @@ export function ApkDetailPage() {
                       className="inline-flex items-center gap-xs px-3 py-1.5 rounded-lg bg-primary-soft text-primary hover:bg-primary hover:text-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer"
                     >
                       <BrainCircuit size={15} aria-hidden="true" />
-                      <span>Check Android Compatibility &amp; Safety with AI</span>
+                      <span>AI se Android Compatibility aur Safety check karein</span>
                     </button>
                   </div>
                 </section>
@@ -374,21 +374,21 @@ export function ApkDetailPage() {
                             {hasDirect && (
                               <button
                                 type="button"
-                                onClick={() => triggerVersionDownload(ver, 'file')}
+                                onClick={() => triggerVersionDownload Karein(ver, 'file')}
                                 className={`inline-flex items-center gap-xs px-3 py-1.5 rounded-lg font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                                   ver.is_latest
                                     ? 'bg-primary-soft text-primary hover:bg-primary hover:text-on-primary'
                                     : 'bg-surface-container text-text-primary hover:bg-border'
                                 }`}
                               >
-                                <Download size={15} aria-hidden="true" />
-                                <span>Download</span>
+                                <Download Karein size={15} aria-hidden="true" />
+                                <span>Download Karein</span>
                               </button>
                             )}
                             {!hasDirect && hasDrive && (
                               <button
                                 type="button"
-                                onClick={() => triggerVersionDownload(ver, 'drive')}
+                                onClick={() => triggerVersionDownload Karein(ver, 'drive')}
                                 className="inline-flex items-center gap-xs px-3 py-1.5 rounded-lg bg-surface-container text-text-primary hover:bg-border font-label text-label-sm cursor-pointer"
                               >
                                 <ExternalLink size={15} aria-hidden="true" />
@@ -405,15 +405,15 @@ export function ApkDetailPage() {
 
               {/* Right Column (40% -> 5 cols on Desktop) */}
               <aside className="hidden lg:block lg:col-span-5 sticky top-24">
-                <ApkDownloadCard
+                <ApkDownload KareinCard
                   apk={apk}
                   latestVersion={latestVersion}
                   downloading={downloading}
-                  onDownloadSupabase={() =>
-                    latestVersion && triggerVersionDownload(latestVersion, 'file')
+                  onDownload KareinSupabase={() =>
+                    latestVersion && triggerVersionDownload Karein(latestVersion, 'file')
                   }
-                  onDownloadDrive={() =>
-                    latestVersion && triggerVersionDownload(latestVersion, 'drive')
+                  onDownload KareinDrive={() =>
+                    latestVersion && triggerVersionDownload Karein(latestVersion, 'drive')
                   }
                   onShareWhatsApp={handleShare}
                 />
@@ -423,25 +423,25 @@ export function ApkDetailPage() {
         )}
       </main>
 
-      {pendingDownload && apk && createPortal(
+      {pendingDownload Karein && apk && createPortal(
         <div style={{position:'fixed',inset:0,zIndex:100000,display:'grid',placeItems:'center',padding:'16px',background:'rgba(15,23,42,.65)',boxSizing:'border-box',writingMode:'horizontal-tb',direction:'rtl'}} role="dialog" aria-modal="true" aria-labelledby="download-name-title">
           <form onSubmit={(event) => {
             event.preventDefault();
-            if (visitorName.trim().length < 2) { setNameError('براہِ کرم اپنا نام درج کریں۔'); return; }
-            const pending = pendingDownload;
-            setPendingDownload(null);
-            void completeVersionDownload(pending.version, pending.source);
+            if (visitorName.trim().length < 2) { setNameError('Barah-e-karam apna naam likhein.'); return; }
+            const pending = pendingDownload Karein;
+            setPendingDownload Karein(null);
+            void completeVersionDownload Karein(pending.version, pending.source);
           }} style={{display:'flex',flexDirection:'column',flexShrink:0,gap:'16px',width:'420px',maxWidth:'calc(100vw - 32px)',minWidth:'280px',maxHeight:'calc(100vh - 32px)',overflowY:'auto',boxSizing:'border-box',padding:'24px',background:'#fff',color:'#0f172a',border:'1px solid #e2e8f0',borderRadius:'16px',boxShadow:'0 24px 60px rgba(0,0,0,.28)',writingMode:'horizontal-tb',direction:'rtl'}}>
             <div>
-              <h2 id="download-name-title" style={{fontSize:'20px',fontWeight:700,lineHeight:1.35,margin:0,color:'#0f172a'}}>ڈاؤن لوڈ سے پہلے اپنا نام لکھیں</h2>
+              <h2 id="download-name-title" style={{fontSize:'20px',fontWeight:700,lineHeight:1.35,margin:0,color:'#0f172a'}}>ڈاؤن لوڈ سے پہلے Apna naam likhein</h2>
               <p style={{fontSize:'14px',lineHeight:1.5,margin:'8px 0 0',color:'#475569'}}>{apk.name} ڈاؤن لوڈ کرنے کے لیے نام درج کریں۔</p>
             </div>
-            <label style={{fontSize:'14px',fontWeight:600,color:'#0f172a'}} htmlFor="visitor-download-name">آپ کا نام</label>
-            <input id="visitor-download-name" autoFocus maxLength={80} value={visitorName} onChange={(event) => { setVisitorName(event.target.value); setNameError(''); }} placeholder="اپنا نام لکھیں" style={{display:'block',width:'100%',minWidth:0,boxSizing:'border-box',padding:'12px',fontSize:'16px',color:'#0f172a',background:'#fff',border:'1px solid #cbd5e1',borderRadius:'8px'}} />
+            <label style={{fontSize:'14px',fontWeight:600,color:'#0f172a'}} htmlFor="visitor-download-name">Aap ka naam</label>
+            <input id="visitor-download-name" autoFocus maxLength={80} value={visitorName} onChange={(event) => { setVisitorName(event.target.value); setNameError(''); }} placeholder="Apna naam likhein" style={{display:'block',width:'100%',minWidth:0,boxSizing:'border-box',padding:'12px',fontSize:'16px',color:'#0f172a',background:'#fff',border:'1px solid #cbd5e1',borderRadius:'8px'}} />
             {nameError && <p style={{fontSize:'13px',color:'#dc2626',margin:0}}>{nameError}</p>}
             <div style={{display:'flex',flexWrap:'wrap',gap:'8px',justifyContent:'flex-end'}}>
-              <button type="button" onClick={() => setPendingDownload(null)} style={{padding:'10px 16px',borderRadius:'8px',border:'1px solid #cbd5e1',background:'#fff',color:'#0f172a',fontSize:'14px',cursor:'pointer'}}>منسوخ</button>
-              <button type="submit" style={{padding:'10px 16px',borderRadius:'8px',border:0,background:'#2563eb',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer'}}>آگے بڑھیں اور ڈاؤن لوڈ کریں</button>
+              <button type="button" onClick={() => setPendingDownload Karein(null)} style={{padding:'10px 16px',borderRadius:'8px',border:'1px solid #cbd5e1',background:'#fff',color:'#0f172a',fontSize:'14px',cursor:'pointer'}}>Cancel</button>
+              <button type="submit" style={{padding:'10px 16px',borderRadius:'8px',border:0,background:'#2563eb',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer'}}>Aage barhein aur download karein</button>
             </div>
           </form>
         </div>,
@@ -451,7 +451,7 @@ export function ApkDetailPage() {
         <AiThinkingAdvisorModal
           open={advisorOpen}
           onClose={() => setAdvisorOpen(false)}
-          title={`AI Advisor — ${apk.name}`}
+          title={`AI Mashwara — ${apk.name}`}
           context={`App: ${apk.name}\nDeveloper: ${apk.developer}\nCategory: ${apk.category}\nLatest Version: ${
             latestVersion?.version_number || 'N/A'
           }\nSize: ${formatFileSize(latestVersion?.file_size_mb)}\nDescription: ${
