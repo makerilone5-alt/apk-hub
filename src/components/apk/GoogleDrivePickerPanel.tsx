@@ -6,9 +6,11 @@ import {
   listDriveApkFiles,
   shareDriveFilePublicly,
   uploadApkToDrive,
+  downloadDriveApkFile,
   type DriveFileItem,
 } from '../../services/googleDriveService';
 import { isValidGoogleDriveUrl } from '../../utils/apkRules';
+import { uploadApkFile } from '../../services/apiService';
 import { Modal } from '../ui/Modal';
 import { ProgressBar } from '../ui/ProgressBar';
 import { Spinner } from '../ui/Spinner';
@@ -17,18 +19,22 @@ interface GoogleDrivePickerPanelProps {
   driveUrl: string;
   onDriveUrlChange: (url: string) => void;
   onFileSizeDetected?: (mb: number) => void;
+  onFileImported?: (result: { file_url: string; storage_path: string; file_name: string; file_size_mb: number }) => void;
 }
 
 export function GoogleDrivePickerPanel({
   driveUrl,
   onDriveUrlChange,
   onFileSizeDetected,
+  onFileImported,
 }: GoogleDrivePickerPanelProps) {
   const { driveToken, driveUser, connectGoogleDrive } = useAuth();
   const [files, setFiles] = useState<DriveFileItem[]>([]);
   const [loadingFiles, setLoadingFiles] = useState(false);
   const [driveError, setDriveError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [importingFileId, setImportingFileId] = useState<string | null>(null);
+  const [importProgress, setImportProgress] = useState(0);
   const [uploadPct, setUploadPct] = useState(0);
   const [uploadName, setUploadName] = useState('');
   const [confirmShareTarget, setConfirmShareTarget] = useState<DriveFileItem | null>(null);
@@ -59,6 +65,26 @@ export function GoogleDrivePickerPanel({
       setDriveError(err instanceof Error ? err.message : 'Could not list Google Drive files.');
     } finally {
       setLoadingFiles(false);
+    }
+  };
+
+  const handleImportToWebsite = async (item: DriveFileItem) => {
+    if (!driveToken || !onFileImported) return;
+    setImportingFileId(item.id);
+    setImportProgress(0);
+    setDriveError(null);
+    try {
+      const file = await downloadDriveApkFile(driveToken, item.id, item.name);
+      const { promise } = uploadApkFile(file, setImportProgress);
+      const result = await promise;
+      onFileImported(result);
+      onDriveUrlChange('');
+      if (onFileSizeDetected) onFileSizeDetected(result.file_size_mb);
+      setImportProgress(100);
+    } catch (err) {
+      setDriveError(err instanceof Error ? err.message : 'Could not import this APK to the website.');
+    } finally {
+      setImportingFileId(null);
     }
   };
 
@@ -217,6 +243,7 @@ export function GoogleDrivePickerPanel({
         )}
 
         {uploading && <ProgressBar progress={uploadPct} label={uploadName} subLabel="Uploading to Google Drive..." />}
+        {importingFileId && <ProgressBar progress={importProgress} label={files.find((file) => file.id === importingFileId)?.name || 'APK'} subLabel="Importing from Drive to website storage..." />}
 
         {driveToken && loadingFiles && (
           <div className="flex items-center gap-sm py-sm text-text-secondary font-body text-body-sm">
@@ -246,6 +273,15 @@ export function GoogleDrivePickerPanel({
                   <div className="flex items-center gap-xs shrink-0">
                     <button
                       type="button"
+                      disabled={Boolean(importingFileId)}
+                      onClick={() => handleImportToWebsite(item)}
+                      className="px-2.5 py-1 rounded-md bg-primary-soft text-primary font-label text-label-sm cursor-pointer disabled:opacity-50"
+                    >
+                      {importingFileId === item.id ? 'Importing...' : 'Import to Website'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={Boolean(importingFileId)}
                       onClick={() => {
                         if (item.webViewLink) onDriveUrlChange(item.webViewLink);
                         if (item.size && onFileSizeDetected) {
@@ -253,9 +289,9 @@ export function GoogleDrivePickerPanel({
                           if (mb > 0) onFileSizeDetected(mb);
                         }
                       }}
-                      className="px-2.5 py-1 rounded-md bg-primary-soft text-primary font-label text-label-sm cursor-pointer"
+                      className="px-2.5 py-1 rounded-md border border-border text-text-secondary font-label text-label-sm cursor-pointer disabled:opacity-50"
                     >
-                      Select
+                      Use Drive Link
                     </button>
                     <button
                       type="button"
