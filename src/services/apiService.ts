@@ -79,13 +79,14 @@ export async function incrementDownloadCount(versionId: string): Promise<{ versi
   throwIfError(apkError);
   return { version: version as ApkVersion, total_downloads: Number(apk.total_downloads || 0) };
 }
-export async function submitApkRequest(input: SubmitRequestInput): Promise<ApkRequest> {
-  const { data, error } = await client().from('apk_requests').insert({
+export async function submitApkRequest(input: SubmitRequestInput): Promise<void> {
+  // Public visitors may INSERT requests, but must not SELECT the requests table.
+  // Avoid .select() here: PostgREST would require anon SELECT permission and expose private requests.
+  const { error } = await client().from('apk_requests').insert({
     app_name: input.app_name.trim(), category: input.category?.trim() || null,
     store_link: input.store_link?.trim() || null, notes: input.notes?.trim() || null,
-  }).select('*').single();
+  });
   throwIfError(error);
-  return data as ApkRequest;
 }
 export async function analyzeWithHighThinking(params: { query: string; context?: string; mode?: 'public-advisor' | 'admin-triage' }): Promise<{ answer: string; model: string; thinkingLevel: string }> {
   const { data: sessionData } = await client().auth.getSession();
