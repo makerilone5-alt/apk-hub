@@ -9,13 +9,14 @@ import {
   LogOut,
   Menu,
   Smartphone,
+  Settings,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 
 interface AdminShellProps {
   children: ReactNode;
-  activeSection: 'dashboard' | 'upload' | 'manage' | 'requests';
+  activeSection: 'dashboard' | 'upload' | 'manage' | 'requests' | 'settings';
   mobileTitle?: string;
   mobileBackTo?: string;
   mobileRightAction?: ReactNode;
@@ -56,6 +57,12 @@ export function AdminShell({
       label: 'Manage APKs',
       to: '/admin/dashboard#apks',
       icon: LayoutGrid,
+    },
+    {
+      key: 'settings' as const,
+      label: 'Website Settings',
+      to: '/admin/settings',
+      icon: Settings,
     },
     {
       key: 'requests' as const,
