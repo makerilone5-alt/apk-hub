@@ -23,7 +23,7 @@ async function isAdmin(request: Request, env: Env): Promise<boolean> {
   const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
   if (!token || !env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) return false;
 
-  const base = env.VITE_SUPABASE_URL.replace(/\\/$/, '');
+  const base = env.VITE_SUPABASE_URL.split('/').slice(0, 3).join('/');
   const headers = {
     apikey: env.VITE_SUPABASE_ANON_KEY,
     authorization: 'Bearer ' + token,
