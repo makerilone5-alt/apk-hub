@@ -1,4 +1,4 @@
-import { AlertTriangle, Download, HardDrive, Share2 } from 'lucide-react';
+import { Download, HardDrive, Share2 } from 'lucide-react';
 import type { ApkVersion, ApkWithLatest } from '../../types';
 import { formatDate, formatFileSize, formatNumber } from '../../utils/formatters';
 
@@ -93,12 +93,6 @@ export function ApkDownloadCard({
         </button>
       </div>
 
-      <div className="flex items-start gap-sm p-3 md:p-md rounded-lg bg-warning-bg border border-warning/30">
-        <AlertTriangle size={18} className="text-warning shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="font-body text-label-sm md:text-body-sm text-text-primary">
-          Only download APKs you trust. Enable &lsquo;Unknown Sources&rsquo; in settings.
-        </p>
-      </div>
     </div>
   );
 }
