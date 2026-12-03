@@ -6,7 +6,7 @@ import { Spinner } from '../ui/Spinner';
 
 interface AiThinkingAdvisorModalProps {
   open: boolean;
-  onClose: () => void;
+  onBand karein: () => void;
   title?: string;
   placeholder?: string;
   context?: string;
@@ -16,7 +16,7 @@ interface AiThinkingAdvisorModalProps {
 
 export function AiThinkingAdvisorModal({
   open,
-  onClose,
+  onBand karein,
   title = 'APK Compatibility & Safety Advisor',
   placeholder = 'Ask a complex question about Android version compatibility, permissions, or troubleshooting...',
   context,
@@ -42,7 +42,7 @@ export function AiThinkingAdvisorModal({
       });
       setAnswer(res.answer);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to complete high-thinking analysis.');
+      setError(err instanceof Error ? err.message : 'AI tajziya mukammal nahi ho saka.');
     } finally {
       setLoading(false);
     }
@@ -54,11 +54,11 @@ export function AiThinkingAdvisorModal({
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={title} maxWidthClass="max-w-[36rem]">
+    <Modal open={open} onBand karein={onBand karein} title={title} maxWidthClass="max-w-[36rem]">
       <div className="flex flex-col gap-md">
         <div className="flex items-center gap-xs text-label-sm text-primary bg-primary-soft px-3 py-1.5 rounded-lg self-start">
           <BrainCircuit size={15} aria-hidden="true" />
-          <span>Deep Reasoning Mode (High Thinking)</span>
+          <span>Gehra Tajziya Mode</span>
         </div>
 
         {suggestedQueries.length > 0 && (
@@ -90,10 +90,10 @@ export function AiThinkingAdvisorModal({
           <div className="flex items-center justify-end gap-sm">
             <button
               type="button"
-              onClick={onClose}
+              onClick={onBand karein}
               className="px-4 py-2 rounded-lg border border-border font-label text-label-lg text-text-primary cursor-pointer"
             >
-              Close
+              Band karein
             </button>
             <button
               type="submit"
@@ -101,7 +101,7 @@ export function AiThinkingAdvisorModal({
               className="inline-flex items-center gap-xs px-4 py-2 rounded-lg bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg disabled:opacity-60 cursor-pointer"
             >
               {loading ? <Spinner size={16} /> : <Sparkles size={16} />}
-              <span>{loading ? 'Thinking deeply...' : 'Analyze Query'}</span>
+              <span>{loading ? 'Gehra tajziya ho raha hai...' : 'Sawal ka jawab hasil karein'}</span>
             </button>
           </div>
         </form>
