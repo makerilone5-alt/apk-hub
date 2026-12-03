@@ -62,6 +62,33 @@ export async function getApkById(id: string): Promise<{ apk: ApkWithLatest; vers
   throwIfError(versionsError);
   return { apk: apk as ApkWithLatest, versions: (versions || []) as ApkVersion[] };
 }
+export interface ApkDownloadLog {
+  id: string;
+  visitor_name: string;
+  apk_id: string;
+  version_id: string;
+  source: 'file' | 'drive';
+  created_at: string;
+  apk?: { name: string } | null;
+  version?: { version_number: string } | null;
+}
+export async function recordApkDownload(input: { visitor_name: string; apk_id: string; version_id: string; source: 'file' | 'drive' }): Promise<void> {
+  const { error } = await client().from('apk_download_logs').insert({
+    visitor_name: input.visitor_name.trim(),
+    apk_id: input.apk_id,
+    version_id: input.version_id,
+    source: input.source,
+  });
+  throwIfError(error);
+}
+export async function getApkDownloadLogs(): Promise<ApkDownloadLog[]> {
+  await requireAdmin();
+  const { data, error } = await client().from('apk_download_logs')
+    .select('id,visitor_name,apk_id,version_id,source,created_at,apk:apks(name),version:apk_versions(version_number)')
+    .order('created_at', { ascending: false }).limit(1000);
+  throwIfError(error);
+  return (data || []) as unknown as ApkDownloadLog[];
+}
 export async function incrementDownloadCount(versionId: string): Promise<{ version: ApkVersion; total_downloads: number }> {
   const db = client();
   // The database trigger always increments by exactly one, regardless of the submitted value.
