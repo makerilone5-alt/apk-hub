@@ -311,6 +311,15 @@ export function AdminEditApkPage() {
                   driveUrl={driveUrl}
                   onDriveUrlChange={setDriveUrl}
                   onFileSizeDetected={(mb) => setFileSizeMb(String(mb))}
+                  onFileImported={(result) => {
+                    setNewFileUrl(result.file_url);
+                    setNewStoragePath(result.storage_path);
+                    setNewFileName(result.file_name);
+                    setFileSizeMb(String(result.file_size_mb));
+                    setDriveUrl('');
+                    showToast('APK imported from Google Drive into website storage.', 'success');
+                    setSourceTab('file');
+                  }}
                 />
               )}
             </section>
