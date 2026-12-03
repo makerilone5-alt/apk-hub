@@ -23,7 +23,7 @@ export function HomePage() {
       const data = await getPublishedApks();
       setApks(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please refresh.');
+      setError(err instanceof Error ? err.message : 'Kuch masla ho gaya. Barah-e-karam page dobara kholen.');
     } finally {
       setLoading(false);
     }
@@ -75,8 +75,8 @@ export function HomePage() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search APKs"
-                placeholder="Search APKs by name, version, or category..."
+                aria-label="APKs Talaash Karein"
+                placeholder="APKs Talaash Karein by name, version, or category..."
                 className="w-full rounded-lg border border-border bg-surface md:bg-page-bg pl-10 md:pl-11 pr-4 py-3 md:py-3.5 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </div>
@@ -88,7 +88,7 @@ export function HomePage() {
                 className="inline-flex items-center gap-xs px-3 py-1.5 rounded-lg text-label-sm font-label text-primary hover:bg-primary-soft transition-colors duration-state-change cursor-pointer"
               >
                 <BrainCircuit size={15} aria-hidden="true" />
-                <span>Need compatibility or safety advice? Ask AI Advisor</span>
+                <span>Compatibility ya safety ke bare mein mashwara chahiye? AI se poochein</span>
               </button>
             </div>
           </div>
@@ -97,7 +97,7 @@ export function HomePage() {
         {/* APK Directory Grid */}
         <section
           className="max-w-7xl mx-auto px-md md:px-xl py-lg md:py-2xl"
-          aria-label="Curated APK Directory"
+          aria-label="APK Directory"
         >
           {error && (
             <div className="mb-lg p-md rounded-xl bg-error-bg border border-error/30 text-error flex items-center justify-between gap-md">
@@ -162,7 +162,7 @@ export function HomePage() {
       <AiThinkingAdvisorModal
         open={advisorOpen}
         onClose={() => setAdvisorOpen(false)}
-        title="AI APK Compatibility & Safety Advisor"
+        title="AI APK Compatibility aur Safety Mashwara"
         context={catalogContext}
         mode="public-advisor"
         suggestedQueries={[
