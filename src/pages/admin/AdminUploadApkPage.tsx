@@ -247,17 +247,21 @@ export function AdminUploadApkPage() {
                   <p className="font-body text-label-sm md:text-body-sm text-text-secondary">
                     APK files only · Maximum 500 MB
                   </p>
-                  <input
-                    type="file"
-                    accept=".apk,application/vnd.android.package-archive,application/octet-stream"
-                    disabled={uploadingApk}
-                    className="block w-full max-w-sm text-sm text-text-primary file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-4 file:py-2.5 file:font-label file:text-on-primary disabled:opacity-50"
-                    onChange={(e) => {
-                      const selectedFile = e.currentTarget.files?.[0];
-                      if (selectedFile) void handleApkFileSelected(selectedFile);
-                      e.currentTarget.value = '';
-                    }}
-                  />
+                  <label className="relative inline-flex min-h-12 w-full max-w-sm items-center justify-center rounded-lg bg-primary px-5 py-3 font-label text-sm font-semibold text-on-primary cursor-pointer shadow-sm">
+                    <span>{uploadingApk ? 'Uploading APK...' : 'Choose APK File'}</span>
+                    <input
+                      type="file"
+                      accept=".apk,application/vnd.android.package-archive,application/octet-stream"
+                      disabled={uploadingApk}
+                      aria-label="Choose APK file from device"
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                      onChange={(e) => {
+                        const selectedFile = e.currentTarget.files?.[0];
+                        if (selectedFile) void handleApkFileSelected(selectedFile);
+                        e.currentTarget.value = '';
+                      }}
+                    />
+                  </label>
                   <p className="font-body text-label-sm text-text-secondary">
                     You can also drag and drop the APK here on a computer.
                   </p>
