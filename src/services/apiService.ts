@@ -425,6 +425,7 @@ export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
         offset = Number.isFinite(nextOffset) && nextOffset > offset ? nextOffset : offset + chunk.size;
       } catch (error) {
         if (controller.signal.aborted) throw new Error('Upload cancelled.');
+        if (error instanceof Error && error.message.startsWith('Supabase rejected an APK upload chunk')) throw error;
         // A connection can drop after the server accepted a chunk. Ask the server
         // for its committed offset before retrying, so bytes are never duplicated.
         const head = await fetch(uploadUrl, {
@@ -435,6 +436,7 @@ export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
         if (!head.ok) throw error;
         const committedOffset = Number(head.headers.get('Upload-Offset'));
         if (!Number.isFinite(committedOffset) || committedOffset < offset || committedOffset > file.size) throw error;
+        if (committedOffset === offset) throw new Error('Network interrupted during APK upload. Please retry on a stable connection.');
         offset = committedOffset;
       }
       onProgress(Math.min(99, Math.round((offset / file.size) * 100)));
