@@ -268,7 +268,6 @@ export function AdminUploadApkPage() {
                     progress={uploadProgress}
                     label={uploadedFileName}
                     subLabel="Uploading APK..."
-                    onCancel={() => abortUploadRef.current?.()}
                   />
                 )}
 
