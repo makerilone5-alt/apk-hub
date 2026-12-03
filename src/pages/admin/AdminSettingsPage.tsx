@@ -88,7 +88,7 @@ export function AdminSettingsPage() {
               </label>
               {settings.logo_url && <button type="button" onClick={() => update('logo_url', null)} className="text-label-sm text-error">Logo hata dein</button>}
             </div>
-            <p className="mt-1 text-label-sm text-text-muted">PNG, JPG, SVG or WebP, up to 5 MB.</p>
+            <p className="mt-1 text-label-sm text-text-muted">PNG, JPG, SVG ya WebP file, zyada se zyada 5 MB.</p>
           </div>
           <div>
             <label className={labelClass}>Website ka rang</label>
