@@ -128,22 +128,22 @@ export function AdminRequestsPage() {
   return (
     <AdminShell
       activeSection="requests"
-      mobileTitle="APK Requests"
+      mobileTitle="APK ki Darkhwastein"
       mobileBackTo="/admin/dashboard"
       mobileRightAction={
         <button
           type="button"
           onClick={() => setAiModalOpen(true)}
-          aria-label="AI Triage"
+          aria-label="AI Jaiza"
           className="px-2.5 py-1.5 rounded-lg bg-primary-soft text-primary font-label text-label-sm shrink-0 cursor-pointer"
         >
-          AI Triage
+          AI Jaiza
         </button>
       }
     >
       <div className="p-md md:p-xl flex flex-col gap-md md:gap-lg">
         <div className="hidden md:flex items-center justify-between gap-md">
-          <h1 className="font-headline text-headline-lg text-text-primary">APK Requests</h1>
+          <h1 className="font-headline text-headline-lg text-text-primary">APK ki Darkhwastein</h1>
           <div className="flex items-center gap-sm">
             <button
               type="button"
@@ -151,7 +151,7 @@ export function AdminRequestsPage() {
               className="inline-flex items-center gap-xs px-4 py-2 rounded-lg bg-primary-soft text-primary hover:bg-primary hover:text-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer"
             >
               <BrainCircuit size={16} aria-hidden="true" />
-              <span>AI Request Triage</span>
+              <span>AI se Darkhwaston ka Jaiza</span>
             </button>
             <button
               type="button"
@@ -210,14 +210,14 @@ export function AdminRequestsPage() {
         {loading ? (
           <div className="flex items-center justify-center py-2xl gap-sm text-text-secondary">
             <Spinner size={22} />
-            <span className="font-body text-body-sm">Loading requests...</span>
+            <span className="font-body text-body-sm">Darkhwastein load ho rahi hain...</span>
           </div>
         ) : filteredRequests.length === 0 ? (
           <div className="bg-surface border border-border rounded-xl p-2xl text-center flex flex-col items-center gap-sm">
             <div className="w-12 h-12 rounded-full bg-surface-container text-text-secondary flex items-center justify-center">
               <Inbox size={24} aria-hidden="true" />
             </div>
-            <h2 className="font-title text-title-md text-text-primary">No requests yet.</h2>
+            <h2 className="font-title text-title-md text-text-primary">Abhi koi darkhwast nahi aayi.</h2>
             <p className="font-body text-body-sm text-text-secondary">
               User APK requests submitted from the public page will appear here.
             </p>
@@ -234,7 +234,7 @@ export function AdminRequestsPage() {
                         type="checkbox"
                         checked={allVisibleSelected}
                         onChange={toggleAllVisible}
-                        aria-label="Select all requests"
+                        aria-label="Tamam darkhwastein select karein"
                         className="rounded border-border text-primary focus:ring-primary"
                       />
                     </th>
@@ -269,7 +269,7 @@ export function AdminRequestsPage() {
                           type="checkbox"
                           checked={selectedIds.has(req.id)}
                           onChange={() => toggleRow(req.id)}
-                          aria-label={`Select ${req.app_name}`}
+                          aria-label={`Select karein ${req.app_name}`}
                           className="rounded border-border text-primary focus:ring-primary"
                         />
                       </td>
@@ -413,7 +413,7 @@ export function AdminRequestsPage() {
       <AiThinkingAdvisorModal
         open={aiModalOpen}
         onClose={() => setAiModalOpen(false)}
-        title="AI Request Triage & Risk Analysis"
+        title="AI se Darkhwaston ka Jaiza & Risk Analysis"
         mode="admin-triage"
         context={requestsContext}
         suggestedQueries={[
