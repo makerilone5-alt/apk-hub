@@ -10,7 +10,6 @@ import type { User } from 'firebase/auth';
 import type { AdminUser } from '../types';
 import {
   getAuthSession,
-  signInWithGoogleToken,
   signInWithPassword,
   signOutAdmin,
 } from '../services/apiService';
@@ -28,7 +27,6 @@ interface AuthContextValue {
   driveUser: User | null;
   driveToken: string | null;
   loginWithCredentials: (email: string, password: string) => Promise<void>;
-  loginWithGoogle: () => Promise<void>;
   connectGoogleDrive: () => Promise<string | null>;
   logout: () => Promise<void>;
 }
@@ -82,15 +80,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(res.user);
   }, []);
 
-  const loginWithGoogle = useCallback(async () => {
-    const res = await googleSignIn();
-    if (!res) throw new Error('Google Sign-In did not return credentials.');
-    setDriveUser(res.user);
-    setDriveToken(res.accessToken);
-    const sessionRes = await signInWithGoogleToken(res.accessToken);
-    setUser(sessionRes.user);
-  }, []);
-
   const connectGoogleDrive = useCallback(async (): Promise<string | null> => {
     const res = await googleSignIn();
     if (!res) return null;
@@ -116,7 +105,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         driveUser,
         driveToken,
         loginWithCredentials,
-        loginWithGoogle,
         connectGoogleDrive,
         logout,
       }}
