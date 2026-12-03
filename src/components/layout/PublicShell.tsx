@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Shuru, Menu, PlusSquare, ShieldCheck, Smartphone, X } from 'lucide-react';
+import { Home, Menu, PlusSquare, ShieldCheck, Smartphone, X } from 'lucide-react';
 import { getSiteSettings, type SiteSettings } from '../../services/apiService';
 import { AiChatWidget } from '../apk/AiChatWidget';
 
