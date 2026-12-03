@@ -91,7 +91,7 @@ export function AdminEditApkPage() {
     setUploadingApk(true);
     setUploadProgress(0);
     setNewFileName(file.name);
-    const { promise, abort } = uploadApkFile(file, setUploadProgress);
+    const { promise, abort } = uploadApkFile(file, setUploadProgress, apk?.latest_version?.storage_path);
     abortUploadRef.current = abort;
     try {
       const res = await promise;
@@ -308,6 +308,7 @@ export function AdminEditApkPage() {
                 </>
               ) : (
                 <GoogleDrivePickerPanel
+                existingStoragePath={apk?.latest_version?.storage_path}
                   driveUrl={driveUrl}
                   onDriveUrlChange={setDriveUrl}
                   onFileSizeDetected={(mb) => setFileSizeMb(String(mb))}

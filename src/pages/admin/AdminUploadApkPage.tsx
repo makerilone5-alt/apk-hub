@@ -59,8 +59,8 @@ export function AdminUploadApkPage() {
       setUploadError('Only .apk files are accepted.');
       return;
     }
-    if (file.size > 500 * 1024 * 1024) {
-      setUploadError('File exceeds the 500 MB upload limit.');
+    if (file.size > 500 * 1024 * 1024 * 1024) {
+      setUploadError('File exceeds the 500 GB upload limit.');
       return;
     }
 
@@ -245,7 +245,7 @@ export function AdminUploadApkPage() {
                     Select an APK from your phone or computer
                   </p>
                   <p className="font-body text-label-sm md:text-body-sm text-text-secondary">
-                    APK files only · Maximum 500 MB
+                    APK files only · Maximum 500 GB
                   </p>
                   <label className="relative inline-flex min-h-12 w-full max-w-sm items-center justify-center rounded-lg bg-primary px-5 py-3 font-label text-sm font-semibold text-on-primary cursor-pointer shadow-sm">
                     <span>{uploadingApk ? 'Uploading APK...' : 'Choose APK File'}</span>

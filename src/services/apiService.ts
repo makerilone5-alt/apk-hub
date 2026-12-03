@@ -204,13 +204,17 @@ export async function updateApk(id: string, input: UpdateApkInput): Promise<ApkW
     if (file_size_mb !== undefined) versionFields.file_size_mb = file_size_mb;
     if (changelog !== undefined) versionFields.changelog = changelog;
     if (current.latest_version_id) {
-      const { data: existing, error: existingError } = await db.from('apk_versions').select('file_url,drive_url').eq('id', current.latest_version_id).single();
+      const { data: existing, error: existingError } = await db.from('apk_versions').select('file_url,drive_url,storage_path').eq('id', current.latest_version_id).single();
       throwIfError(existingError);
       const { error } = await db.from('apk_versions').update({
         ...versionFields,
         download_type: resolveDownloadType(file_url === undefined ? existing.file_url : file_url, drive_url === undefined ? existing.drive_url : drive_url),
       }).eq('id', current.latest_version_id);
       throwIfError(error);
+      if (storage_path !== undefined && existing.storage_path && existing.storage_path !== storage_path) {
+        try { await deleteApkStorageObject(existing.storage_path); }
+        catch (storageError) { console.warn('APK metadata updated, but the previous file could not be removed:', storageError); }
+      }
     } else {
       if (!version_number || (!file_url && !drive_url)) throw new Error('This APK has no version yet. Add a version number and a file or Drive link.');
       const { data: version, error } = await db.from('apk_versions').insert({
@@ -233,15 +237,21 @@ export async function deleteApk(id: string): Promise<void> {
   throwIfError(apkError);
   const { data: versions, error: versionsError } = await db.from('apk_versions').select('storage_path').eq('apk_id', id);
   throwIfError(versionsError);
-  const paths = [
-    ...(versions || []).map((row) => row.storage_path).filter((path): path is string => Boolean(path)),
+  const apkPaths = (versions || []).map((row) => row.storage_path).filter((path): path is string => Boolean(path));
+  const r2Paths = apkPaths.filter((path) => path.startsWith('r2:'));
+  const supabasePaths = [
+    ...apkPaths.filter((path) => !path.startsWith('r2:')),
     ...(apk.icon_storage_path ? [apk.icon_storage_path] : []),
   ];
   const { error } = await db.from('apks').delete().eq('id', id);
   throwIfError(error);
-  if (paths.length > 0) {
-    const { error: storageError } = await db.storage.from('apk-files').remove(paths);
-    if (storageError) console.warn('APK deleted, but some storage objects could not be removed:', storageError.message);
+  for (const path of r2Paths) {
+    try { await deleteApkStorageObject(path); }
+    catch (storageError) { console.warn('APK deleted, but an R2 object could not be removed:', storageError); }
+  }
+  if (supabasePaths.length > 0) {
+    const { error: storageError } = await db.storage.from('apk-files').remove(supabasePaths);
+    if (storageError) console.warn('APK deleted, but some Supabase storage objects could not be removed:', storageError.message);
   }
 }
 export async function createVersion(apkId: string, input: Omit<CreateVersionInput, 'apk_id'>): Promise<ApkVersion> {
@@ -264,7 +274,7 @@ export async function createVersion(apkId: string, input: Omit<CreateVersionInpu
 export async function updateVersion(versionId: string, input: UpdateVersionInput): Promise<ApkVersion> {
   await requireAdmin();
   const db = client();
-  const { data: current, error: currentError } = await db.from('apk_versions').select('id,apk_id,is_latest').eq('id', versionId).single();
+  const { data: current, error: currentError } = await db.from('apk_versions').select('id,apk_id,is_latest,storage_path').eq('id', versionId).single();
   throwIfError(currentError);
   const updateFields: Record<string, unknown> = { ...input };
   if (input.version_number !== undefined) updateFields.version_number = input.version_number.trim();
@@ -278,6 +288,15 @@ export async function updateVersion(versionId: string, input: UpdateVersionInput
   }
   const { data: updated, error } = await db.from('apk_versions').update(updateFields).eq('id', versionId).select('*').single();
   throwIfError(error);
+  if (input.storage_path !== undefined && current.storage_path && current.storage_path !== input.storage_path) {
+    const { count: references, error: referencesError } = await db.from('apk_versions')
+      .select('id', { count: 'exact', head: true }).eq('storage_path', current.storage_path);
+    throwIfError(referencesError);
+    if (!references) {
+      try { await deleteApkStorageObject(current.storage_path); }
+      catch (storageError) { console.warn('Version updated, but the previous file could not be removed:', storageError); }
+    }
+  }
   if (input.is_latest === true) {
     const { error: linkError } = await db.from('apks').update({ latest_version_id: versionId }).eq('id', current.apk_id);
     throwIfError(linkError);
@@ -302,8 +321,13 @@ export async function deleteVersion(versionId: string): Promise<void> {
   const { error } = await db.from('apk_versions').delete().eq('id', versionId);
   throwIfError(error);
   if (current.storage_path) {
-    const { error: storageError } = await db.storage.from('apk-files').remove([current.storage_path]);
-    if (storageError) console.warn('Version deleted, but its storage object could not be removed:', storageError.message);
+    const { count: references, error: referencesError } = await db.from('apk_versions')
+      .select('id', { count: 'exact', head: true }).eq('storage_path', current.storage_path);
+    throwIfError(referencesError);
+    if (!references) {
+      try { await deleteApkStorageObject(current.storage_path); }
+      catch (storageError) { console.warn('Version deleted, but its storage object could not be removed:', storageError); }
+    }
   }
   if (current.is_latest) {
     const { data: next, error: nextError } = await db.from('apk_versions').select('id').eq('apk_id', current.apk_id)
@@ -342,114 +366,124 @@ export async function bulkDeleteRequests(ids: string[]): Promise<number> {
   return data?.length || 0;
 }
 
-export function uploadApkFile(file: File, onProgress: (pct: number) => void): {
+export function uploadApkFile(file: File, onProgress: (pct: number) => void, existingStoragePath?: string | null): {
   promise: Promise<{ file_url: string; storage_path: string; file_name: string; file_size_mb: number }>;
   abort: () => void;
 } {
   const controller = new AbortController();
   const promise = (async () => {
     await requireAdmin();
-    if (file.size > 50 * 1024 * 1024) throw new Error('This Supabase project is on the Free plan, which allows APK files up to 50 MB. This file is ' + (file.size / (1024 * 1024)).toFixed(1) + ' MB. Use an APK under 50 MB or upgrade the Supabase project to Pro for larger APK uploads.');
+    const maxSize = 500 * 1024 * 1024 * 1024;
+    if (file.size > maxSize) throw new Error('APK files can be up to 500 GB. This file is ' + (file.size / (1024 * 1024 * 1024)).toFixed(2) + ' GB.');
     const db = client();
     const { data: sessionData, error: sessionError } = await db.auth.getSession();
     throwIfError(sessionError);
     const accessToken = sessionData.session?.access_token;
     if (!accessToken) throw new Error('Please sign in before uploading an APK.');
 
-    const storagePath = 'apks/' + crypto.randomUUID() + '/' + safeFileName(file.name);
-    const projectUrl = import.meta.env.VITE_SUPABASE_URL as string;
-    if (!projectUrl) throw new Error('Supabase URL is missing from the website configuration.');
-    const parsedUrl = new URL(projectUrl);
-    const storageOrigin = parsedUrl.hostname.endsWith('.supabase.co')
-      ? 'https://' + parsedUrl.hostname.replace('.supabase.co', '.storage.supabase.co')
-      : parsedUrl.origin;
-    const endpoint = storageOrigin + '/storage/v1/upload/resumable';
-    const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
-    const authHeaders = {
-      apikey: anonKey,
-      Authorization: 'Bearer ' + accessToken,
-      'Tus-Resumable': '1.0.0',
+    // Reuse the same per-app R2 key when replacing an existing R2-hosted APK.
+    // R2 atomically replaces the previous object when multipart completion succeeds.
+    const existingKey = existingStoragePath?.startsWith('r2:') ? existingStoragePath.slice(3) : null;
+    const key = existingKey || 'apks/' + crypto.randomUUID() + '/current.apk';
+    const endpoint = '/api/r2/multipart';
+    const authHeaders = { Authorization: 'Bearer ' + accessToken };
+    const jsonRequest = async (action: string, payload: Record<string, unknown>) => {
+      const response = await fetch(endpoint + '?action=' + encodeURIComponent(action), {
+        method: 'POST',
+        headers: { ...authHeaders, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      const result = await response.json().catch(() => ({})) as { error?: string; uploadId?: string; etag?: string; partNumber?: number };
+      if (!response.ok) throw new Error(result.error || 'R2 ' + action + ' failed (' + response.status + ').');
+      return result;
     };
-    const encodeMetadata = (value: string) => {
-      const bytes = new TextEncoder().encode(value);
-      let binary = '';
-      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
-      return btoa(binary);
-    };
-    const metadata = [
-      ['bucketName', 'apk-files'],
-      ['objectName', storagePath],
-      ['contentType', 'application/vnd.android.package-archive'],
-      ['cacheControl', '3600'],
-    ].map(([key, value]) => key + ' ' + encodeMetadata(value)).join(',');
 
+    const chunkSize = 64 * 1024 * 1024;
+    const totalParts = Math.ceil(file.size / chunkSize);
+    if (totalParts > 10000) throw new Error('This APK is too large for the configured multipart upload limit.');
     onProgress(0);
-    const createResponse = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        ...authHeaders,
-        'Upload-Length': String(file.size),
-        'Upload-Metadata': metadata,
-        'x-upsert': 'false',
-      },
-      signal: controller.signal,
-    });
-    if (!createResponse.ok) {
-      const detail = await createResponse.text().catch(() => '');
-      throw new Error('Supabase could not start the resumable APK upload (' + createResponse.status + '): ' + (detail || createResponse.statusText));
-    }
-    const location = createResponse.headers.get('Location');
-    if (!location) throw new Error('Supabase started the upload but did not return an upload URL.');
-    const uploadUrl = new URL(location, endpoint).toString();
-    const chunkSize = 6 * 1024 * 1024;
-    let offset = 0;
-    while (offset < file.size) {
-      if (controller.signal.aborted) throw new Error('Upload cancelled.');
-      const chunk = file.slice(offset, Math.min(offset + chunkSize, file.size));
-      try {
-        const response = await fetch(uploadUrl, {
-          method: 'PATCH',
-          headers: {
-            ...authHeaders,
-            'Upload-Offset': String(offset),
-            'Content-Type': 'application/offset+octet-stream',
-          },
-          body: chunk,
-          signal: controller.signal,
-        });
-        if (!response.ok) {
-          const detail = await response.text().catch(() => '');
-          throw new Error('Supabase rejected an APK upload chunk (' + response.status + '): ' + (detail || response.statusText));
-        }
-        const nextOffset = Number(response.headers.get('Upload-Offset'));
-        offset = Number.isFinite(nextOffset) && nextOffset > offset ? nextOffset : offset + chunk.size;
-      } catch (error) {
+    let uploadId: string | null = null;
+    try {
+      const created = await jsonRequest('create', { key, fileName: file.name });
+      uploadId = created.uploadId || null;
+      if (!uploadId) throw new Error('R2 did not return a multipart upload ID.');
+
+      const parts: Array<{ partNumber: number; etag: string }> = [];
+      for (let partNumber = 1; partNumber <= totalParts; partNumber += 1) {
         if (controller.signal.aborted) throw new Error('Upload cancelled.');
-        if (error instanceof Error && error.message.startsWith('Supabase rejected an APK upload chunk')) throw error;
-        // A connection can drop after the server accepted a chunk. Ask the server
-        // for its committed offset before retrying, so bytes are never duplicated.
-        const head = await fetch(uploadUrl, {
-          method: 'HEAD',
-          headers: authHeaders,
-          signal: controller.signal,
-        });
-        if (!head.ok) throw error;
-        const committedOffset = Number(head.headers.get('Upload-Offset'));
-        if (!Number.isFinite(committedOffset) || committedOffset < offset || committedOffset > file.size) throw error;
-        if (committedOffset === offset) throw new Error('Network interrupted during APK upload. Please retry on a stable connection.');
-        offset = committedOffset;
+        const start = (partNumber - 1) * chunkSize;
+        const chunk = file.slice(start, Math.min(start + chunkSize, file.size));
+        const partUrl = endpoint + '?action=part&key=' + encodeURIComponent(key) +
+          '&uploadId=' + encodeURIComponent(uploadId) + '&partNumber=' + partNumber;
+        let uploaded: { etag?: string; partNumber?: number } | null = null;
+        let lastError: unknown = null;
+        for (let attempt = 1; attempt <= 3 && !uploaded; attempt += 1) {
+          try {
+            const response = await fetch(partUrl, {
+              method: 'POST',
+              headers: { ...authHeaders, 'Content-Type': 'application/octet-stream' },
+              body: chunk,
+              signal: controller.signal,
+            });
+            const result = await response.json().catch(() => ({})) as { error?: string; etag?: string; partNumber?: number };
+            if (!response.ok) throw new Error(result.error || 'R2 rejected upload part ' + partNumber + ' (' + response.status + ').');
+            if (!result.etag) throw new Error('R2 did not confirm upload part ' + partNumber + '.');
+            uploaded = result;
+          } catch (error) {
+            lastError = error;
+            if (controller.signal.aborted) throw new Error('Upload cancelled.');
+            if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 700 * attempt));
+          }
+        }
+        if (!uploaded?.etag) throw lastError instanceof Error ? lastError : new Error('Could not upload APK part ' + partNumber + '.');
+        parts.push({ partNumber, etag: uploaded.etag });
+        onProgress(Math.min(99, Math.round((partNumber / totalParts) * 100)));
       }
-      onProgress(Math.min(99, Math.round((offset / file.size) * 100)));
+
+      await jsonRequest('complete', { key, uploadId, parts });
+      onProgress(100);
+      return {
+        file_url: '/api/r2/file?key=' + encodeURIComponent(key),
+        storage_path: 'r2:' + key,
+        file_name: file.name,
+        file_size_mb: Math.max(0.1, Number((file.size / (1024 * 1024)).toFixed(2))),
+      };
+    } catch (error) {
+      if (uploadId) {
+        try {
+          const abortResponse = await fetch(endpoint + '?action=abort', {
+            method: 'POST',
+            headers: { ...authHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key, uploadId }),
+          });
+          if (!abortResponse.ok) console.warn('R2 multipart upload cleanup did not complete.');
+        } catch {
+          console.warn('R2 multipart upload cleanup could not reach the server.');
+        }
+      }
+      throw error;
     }
-    onProgress(100);
-    return {
-      file_url: publicFileUrl(storagePath),
-      storage_path: storagePath,
-      file_name: file.name,
-      file_size_mb: Math.max(0.1, Number((file.size / (1024 * 1024)).toFixed(2))),
-    };
   })();
   return { promise, abort: () => controller.abort() };
+}
+async function deleteApkStorageObject(storagePath: string): Promise<void> {
+  if (storagePath.startsWith('r2:')) {
+    const { data: sessionData, error: sessionError } = await client().auth.getSession();
+    throwIfError(sessionError);
+    const accessToken = sessionData.session?.access_token;
+    if (!accessToken) throw new Error('Please sign in before deleting an APK file.');
+    const response = await fetch('/api/r2/multipart?action=delete', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: storagePath.slice(3) }),
+    });
+    const result = await response.json().catch(() => ({})) as { error?: string };
+    if (!response.ok) throw new Error(result.error || 'Could not delete the APK from R2.');
+    return;
+  }
+  const { error } = await client().storage.from('apk-files').remove([storagePath]);
+  throwIfError(error);
 }
 export async function uploadIconFile(file: File): Promise<{ icon_url: string; icon_storage_path: string }> {
   await requireAdmin();
