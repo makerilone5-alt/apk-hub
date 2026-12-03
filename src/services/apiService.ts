@@ -117,9 +117,13 @@ export async function signInWithPassword(email: string, password: string): Promi
   throwIfError(error);
   if (!data.user) throw new Error('Invalid credentials. Please try again.');
   const { data: admin, error: adminError } = await db.from('admin_users').select('role').eq('user_id', data.user.id).maybeSingle();
-  if (adminError || admin?.role !== 'admin') {
+  if (adminError) {
     await db.auth.signOut();
-    throw new Error('This account is not authorized to access the admin dashboard.');
+    throw new Error('Login succeeded, but administrator access could not be checked. Database says: ' + adminError.message);
+  }
+  if (admin?.role !== 'admin') {
+    await db.auth.signOut();
+    throw new Error('Your email and password are correct, but this account is not registered as an administrator yet. Add this user to public.admin_users in Supabase, then sign in again.');
   }
   return { authenticated: true, user: toAdminUser(data.user) };
 }
