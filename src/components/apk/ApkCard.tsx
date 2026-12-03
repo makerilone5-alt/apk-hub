@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Download Karein, Share2 } from 'lucide-react';
+import { Download, Share2 } from 'lucide-react';
 import type { ApkWithLatest } from '../../types';
 import { ApkIcon } from './ApkIcon';
 import { Badge } from '../ui/Badge';
-import { formatCompactDownload Kareins, formatFileSize } from '../../utils/formatters';
+import { formatCompactDownloads, formatFileSize } from '../../utils/formatters';
 import { isNewApk } from '../../utils/apkRules';
 import { generateWhatsAppShareUrl } from '../../utils/whatsapp';
 
@@ -15,9 +15,9 @@ export function ApkCard({ apk }: ApkCardProps) {
   const isNew = isNewApk(apk.created_at);
   const versionText = apk.latest_version?.version_number || 'v1.0.0';
   const sizeText = formatFileSize(apk.latest_version?.file_size_mb);
-  const downloadsText = formatCompactDownload Kareins(apk.total_downloads);
+  const downloadsText = formatCompactDownloads(apk.total_downloads);
 
-  const handleShare karein = () => {
+  const handleShare = () => {
     const url = `${window.location.origin}/apk/${apk.id}`;
     window.open(generateWhatsAppShareUrl(apk.name, url), '_blank', 'noopener,noreferrer');
   };
@@ -68,8 +68,8 @@ export function ApkCard({ apk }: ApkCardProps) {
           to={`/apk/${apk.id}`}
           className="flex-1 inline-flex items-center justify-center gap-sm px-4 py-2.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change"
         >
-          <Download Karein size={18} aria-hidden="true" />
-          <span>Download Karein</span>
+          <Download size={18} aria-hidden="true" />
+          <span>Download</span>
         </Link>
         <button
           type="button"
