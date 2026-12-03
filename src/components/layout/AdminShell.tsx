@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   CloudUpload,
   Inbox,
+  Download,
   LayoutDashboard,
   LayoutGrid,
   LogOut,
@@ -16,7 +17,7 @@ import { useAuth } from '../../hooks/useAuth';
 
 interface AdminShellProps {
   children: ReactNode;
-  activeSection: 'dashboard' | 'upload' | 'manage' | 'requests' | 'settings';
+  activeSection: 'dashboard' | 'upload' | 'manage' | 'requests' | 'settings' | 'downloads';
   mobileTitle?: string;
   mobileBackTo?: string;
   mobileRightAction?: ReactNode;
@@ -63,6 +64,12 @@ export function AdminShell({
       label: 'Website Settings',
       to: '/admin/settings',
       icon: Settings,
+    },
+    {
+      key: 'downloads' as const,
+      label: 'Download Names',
+      to: '/admin/downloads',
+      icon: Download,
     },
     {
       key: 'requests' as const,
