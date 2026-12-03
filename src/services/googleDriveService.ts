@@ -123,3 +123,21 @@ export async function deleteDriveFile(accessToken: string, fileId: string): Prom
     throw new Error(errBody?.error?.message || 'Failed to delete file from Google Drive.');
   }
 }
+
+export async function downloadDriveApkFile(
+  accessToken: string,
+  fileId: string,
+  fileName: string,
+): Promise<File> {
+  const response = await fetch(
+    `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`,
+    { headers: { Authorization: `Bearer ${accessToken}` } },
+  );
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error?.error?.message || `Could not download the APK from Google Drive (${response.status}).`);
+  }
+  const blob = await response.blob();
+  if (blob.size > 500 * 1024 * 1024) throw new Error('APK exceeds the website 500 MB upload limit.');
+  return new File([blob], fileName, { type: 'application/vnd.android.package-archive' });
+}
