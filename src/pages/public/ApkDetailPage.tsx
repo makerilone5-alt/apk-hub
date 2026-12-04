@@ -143,7 +143,7 @@ export function ApkDetailPage() {
 
   return (
     <PublicShell
-      mobileWapas JayeinTo="/"
+      mobileBackTo="/"
       mobileHeaderTitle={apk?.name || 'APK Details'}
       mobileRightAction={
         apk ? (
