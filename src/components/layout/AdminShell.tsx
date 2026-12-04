@@ -43,37 +43,37 @@ export function AdminShell({
   const navItems = [
     {
       key: 'dashboard' as const,
-      label: 'Control Panel',
+      label: 'Dashboard',
       to: '/admin/dashboard',
       icon: PanelsTopLeft,
     },
     {
       key: 'upload' as const,
-      label: 'APK Upload Karein',
+      label: 'Upload APK',
       to: '/admin/upload',
       icon: CloudUpload,
     },
     {
       key: 'manage' as const,
-      label: 'APKs Manage Karein',
+      label: 'Manage APKs',
       to: '/admin/dashboard#apks',
       icon: LayoutGrid,
     },
     {
       key: 'settings' as const,
-      label: 'Website Ki Settings',
+      label: 'Website Settings',
       to: '/admin/settings',
       icon: Settings,
     },
     {
       key: 'downloads' as const,
-      label: 'Download Karne Walon Ke Naam',
+      label: 'Downloader Names',
       to: '/admin/downloads',
       icon: Download,
     },
     {
       key: 'requests' as const,
-      label: 'Darkhwastein',
+      label: 'Requests',
       to: '/admin/requests',
       icon: Inbox,
     },
@@ -127,7 +127,7 @@ export function AdminShell({
           className="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg transition-colors duration-state-change cursor-pointer"
         >
           <LogOut size={20} aria-hidden="true" />
-          <span>Logout Karein</span>
+          <span>Log out</span>
         </button>
       </aside>
 
@@ -137,7 +137,7 @@ export function AdminShell({
           {mobileBackTo ? (
             <Link
               to={mobileBackTo}
-              aria-label="Wapas Jayein"
+              aria-label="Back Jayein"
               className="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary shrink-0"
             >
               <ArrowLeft size={20} />
@@ -146,7 +146,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Admin Menu Kholen"
+              aria-label="Admin Open menu"
               className="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary shrink-0 cursor-pointer"
             >
               <Menu size={20} />
@@ -164,7 +164,7 @@ export function AdminShell({
             to="/admin/upload"
             className="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm shrink-0"
           >
-            + Upload Karein
+            + Upload APK
           </Link>
         )}
       </header>
@@ -194,7 +194,7 @@ export function AdminShell({
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  aria-label="Menu Band Karein"
+                  aria-label="Close menu"
                   className="text-text-secondary p-1 cursor-pointer"
                 >
                   <X size={20} />
@@ -209,7 +209,7 @@ export function AdminShell({
               className="flex items-center gap-sm px-3 py-2.5 rounded-lg text-error hover:bg-error-bg font-label text-label-lg cursor-pointer"
             >
               <LogOut size={20} aria-hidden="true" />
-              <span>Logout Karein</span>
+              <span>Log out</span>
             </button>
           </aside>
         </div>
