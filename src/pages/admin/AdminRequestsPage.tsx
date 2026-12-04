@@ -77,7 +77,7 @@ export function AdminRequestsPage() {
       showToast(`Deleted request for ${deleteTarget.app_name}`, 'success');
       setDeleteTarget(null);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Delete Karein failed.', 'error');
+      showToast(err instanceof Error ? err.message : 'Delete failed.', 'error');
     }
   };
 
@@ -128,7 +128,7 @@ export function AdminRequestsPage() {
   return (
     <AdminShell
       activeSection="requests"
-      mobileTitle="APK ki Darkhwastein"
+      mobileTitle="APK ki Requests"
       mobileBackTo="/admin/dashboard"
       mobileRightAction={
         <button
@@ -143,7 +143,7 @@ export function AdminRequestsPage() {
     >
       <div className="p-md md:p-xl flex flex-col gap-md md:gap-lg">
         <div className="hidden md:flex items-center justify-between gap-md">
-          <h1 className="font-headline text-headline-lg text-text-primary">APK ki Darkhwastein</h1>
+          <h1 className="font-headline text-headline-lg text-text-primary">APK ki Requests</h1>
           <div className="flex items-center gap-sm">
             <button
               type="button"
@@ -159,7 +159,7 @@ export function AdminRequestsPage() {
               onClick={handleBulkDelete}
               className="px-4 py-2 rounded-lg border border-error text-error hover:bg-error-bg font-label text-label-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
-              Delete Karein Selected{selectedIds.size > 0 ? ` (${selectedIds.size})` : ''}
+              Delete Selected{selectedIds.size > 0 ? ` (${selectedIds.size})` : ''}
             </button>
           </div>
         </div>
@@ -186,7 +186,7 @@ export function AdminRequestsPage() {
                 : 'bg-surface border border-border text-text-secondary hover:text-text-primary'
             }`}
           >
-            Nayi ({counts.new})
+            New ({counts.new})
           </button>
           <button
             type="button"
@@ -197,7 +197,7 @@ export function AdminRequestsPage() {
                 : 'bg-surface border border-border text-text-secondary hover:text-text-primary'
             }`}
           >
-            Jaiza Liya Gaya ({counts.reviewed})
+            Reviewed ({counts.reviewed})
           </button>
         </div>
 
@@ -210,7 +210,7 @@ export function AdminRequestsPage() {
         {loading ? (
           <div className="flex items-center justify-center py-2xl gap-sm text-text-secondary">
             <Spinner size={22} />
-            <span className="font-body text-body-sm">Darkhwastein load ho rahi hain...</span>
+            <span className="font-body text-body-sm">Requests load ho rahi hain...</span>
           </div>
         ) : filteredRequests.length === 0 ? (
           <div className="bg-surface border border-border rounded-xl p-2xl text-center flex flex-col items-center gap-sm">
@@ -301,9 +301,9 @@ export function AdminRequestsPage() {
                       </td>
                       <td className="px-4 py-3.5">
                         {req.status === 'new' ? (
-                          <Badge variant="primary">Nayi</Badge>
+                          <Badge variant="primary">New</Badge>
                         ) : (
-                          <Badge variant="neutral">Jaiza Liya Gaya</Badge>
+                          <Badge variant="neutral">Reviewed</Badge>
                         )}
                       </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap">
@@ -313,7 +313,7 @@ export function AdminRequestsPage() {
                             onClick={() => handleMarkReviewed(req)}
                             className="font-label text-label-sm text-primary hover:underline mr-3 cursor-pointer"
                           >
-                            Mark Jaiza Liya Gaya
+                            Mark Reviewed
                           </button>
                         )}
                         <button
@@ -321,7 +321,7 @@ export function AdminRequestsPage() {
                           onClick={() => setDeleteTarget(req)}
                           className="font-label text-label-sm text-error hover:underline cursor-pointer"
                         >
-                          Delete Karein
+                          Delete
                         </button>
                       </td>
                     </tr>
@@ -350,9 +350,9 @@ export function AdminRequestsPage() {
                       </div>
                     </div>
                     {req.status === 'new' ? (
-                      <Badge variant="primary">Nayi</Badge>
+                      <Badge variant="primary">New</Badge>
                     ) : (
-                      <Badge variant="neutral">Jaiza Liya Gaya</Badge>
+                      <Badge variant="neutral">Reviewed</Badge>
                     )}
                   </div>
                   {req.notes && (
@@ -365,7 +365,7 @@ export function AdminRequestsPage() {
                         onClick={() => handleMarkReviewed(req)}
                         className="flex-1 py-2 rounded-lg bg-primary-soft text-primary font-label text-label-sm cursor-pointer"
                       >
-                        Mark Jaiza Liya Gaya
+                        Mark Reviewed
                       </button>
                     )}
                     <button
@@ -373,7 +373,7 @@ export function AdminRequestsPage() {
                       onClick={() => setDeleteTarget(req)}
                       className="px-3 py-2 rounded-lg border border-error text-error font-label text-label-sm cursor-pointer"
                     >
-                      Delete Karein
+                      Delete
                     </button>
                   </div>
                 </article>
@@ -383,11 +383,11 @@ export function AdminRequestsPage() {
         )}
       </div>
 
-      {/* Delete Karein Request Modal */}
+      {/* Delete Request Modal */}
       <Modal
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        title={`Delete Karein Request for ${deleteTarget?.app_name || 'App'}?`}
+        title={`Delete Request for ${deleteTarget?.app_name || 'App'}?`}
       >
         <p className="font-body text-body-sm text-text-secondary">
           Are you sure you want to remove this APK request?
@@ -405,7 +405,7 @@ export function AdminRequestsPage() {
             onClick={handleConfirmDelete}
             className="px-4 py-2 rounded-lg bg-error text-on-primary font-label text-label-lg cursor-pointer"
           >
-            Delete Karein
+            Delete
           </button>
         </div>
       </Modal>
@@ -413,7 +413,7 @@ export function AdminRequestsPage() {
       <AiThinkingAdvisorModal
         open={aiModalOpen}
         onClose={() => setAiModalOpen(false)}
-        title="AI se Darkhwaston ka Jaiza & Risk Analysis"
+        title="AI Request Review & Risk Analysis"
         mode="admin-triage"
         context={requestsContext}
         suggestedQueries={[
