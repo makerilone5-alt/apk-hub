@@ -19,13 +19,15 @@ function json(body: unknown, status = 200): Response {
 }
 
 async function isAdmin(request: Request, env: Env): Promise<boolean> {
+  const supabaseUrl = env.VITE_SUPABASE_URL || 'https://dqzjhjpgiboomosottkf.supabase.co';
+  const supabaseKey = env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxempoanBnaWJvb21vc290dGtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzkxNDgsImV4cCI6MjExMTg1NTE0OH0.eMEeSRZe4iXzqF8RTJ3qBQrBYra4IH2rcuPjW5gIPVk';
   const authorization = request.headers.get('authorization') || '';
   const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
-  if (!token || !env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) return false;
+  if (!token) return false;
 
-  const base = env.VITE_SUPABASE_URL.split('/').slice(0, 3).join('/');
+  const base = supabaseUrl.split('/').slice(0, 3).join('/');
   const headers = {
-    apikey: env.VITE_SUPABASE_ANON_KEY,
+    apikey: supabaseKey,
     authorization: 'Bearer ' + token,
   };
   const userResponse = await fetch(base + '/auth/v1/user', { headers });
