@@ -42,7 +42,7 @@ export function RequestApkPage() {
       });
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Kuch masla ho gaya. Dobara koshish karein.');
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -63,10 +63,10 @@ export function RequestApkPage() {
         <div className="w-full max-w-[560px] bg-surface border border-border rounded-xl p-md md:p-xl shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
           <div className="mb-lg">
             <h1 className="font-headline text-headline-md md:text-headline-lg text-text-primary">
-              APK ki darkhwast bhejein
+              Request an APK
             </h1>
             <p className="font-body text-body-sm md:text-body-md text-text-secondary mt-1.5 text-pretty">
-              Apni APK nahi mil rahi? Humein batayein, hum shamil karne ki koshish karein ge.
+              Can't find the APK you need? Let us know and we'll try to add it.
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export function RequestApkPage() {
                 <CheckCircle2 size={30} aria-hidden="true" />
               </div>
               <h2 className="font-headline text-title-md md:text-headline-sm text-text-primary">
-                Darkhwast bhej di gayi! Hum jald iska jaiza lein ge.
+                Your request has been submitted! We will review it soon.
               </h2>
               <p className="font-body text-body-sm text-text-secondary">
                 Hamari team rozana nayi APK darkhwaston ko check karti hai.
