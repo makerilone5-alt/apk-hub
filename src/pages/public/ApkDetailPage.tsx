@@ -68,7 +68,7 @@ export function ApkDetailPage() {
     setPendingDownload({ version, source });
   };
 
-  const completeVersionDownload = async (version: ApkVersion, source: 'file' | 'drive') => {
+  const completeVersionDownload = async (version: ApkVersion, source: 'file' | 'drive', driveWindow: Window | null = null) => {
     if (!apk) return;
     const targetUrl = source === 'drive' ? version.drive_url : version.file_url;
     if (!targetUrl) return;
@@ -78,7 +78,8 @@ export function ApkDetailPage() {
       await recordApkDownload({ visitor_name: visitorName.trim(), apk_id: apk.id, version_id: version.id, source });
     } catch (err) {
       setDownloading(false);
-      setError(err instanceof Error ? err.message : 'نام محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔');
+      if (driveWindow && !driveWindow.closed) driveWindow.close();
+      setError(err instanceof Error ? err.message : 'Could not save your download details. Please try again.');
       return;
     }
     // Optimistically update counts
@@ -107,7 +108,14 @@ export function ApkDetailPage() {
       // Use the direct download endpoint so users do not land on Drive's preview page.
       // The Drive file must be shared as "Anyone with the link — Viewer".
       const directDownloadUrl = buildGoogleDriveDownloadUrl(targetUrl) || targetUrl;
-      window.open(directDownloadUrl, '_blank', 'noopener,noreferrer');
+      // Open the tab synchronously from the submit gesture. Mobile browsers block popups
+      // opened after awaited network requests, so navigate this already-open tab afterward.
+      if (driveWindow && !driveWindow.closed) {
+        driveWindow.location.href = directDownloadUrl;
+      } else {
+        // Popup blocked (common on mobile): continue in the current tab so the tap still works.
+        window.location.assign(directDownloadUrl);
+      }
     } else {
       const anchor = document.createElement('a');
       anchor.href = targetUrl;
@@ -427,21 +435,23 @@ export function ApkDetailPage() {
         <div style={{position:'fixed',inset:0,zIndex:100000,display:'grid',placeItems:'center',padding:'16px',background:'rgba(15,23,42,.65)',boxSizing:'border-box',writingMode:'horizontal-tb',direction:'rtl'}} role="dialog" aria-modal="true" aria-labelledby="download-name-title">
           <form onSubmit={(event) => {
             event.preventDefault();
-            if (visitorName.trim().length < 2) { setNameError('Barah-e-karam apna naam likhein.'); return; }
+            if (visitorName.trim().length < 2) { setNameError('Please enter your name.'); return; }
             const pending = pendingDownload;
+            // Must happen before any await to satisfy mobile Safari/Chrome popup policies.
+            const driveWindow = pending.source === 'drive' ? window.open('about:blank', '_blank') : null;
             setPendingDownload(null);
-            void completeVersionDownload(pending.version, pending.source);
+            void completeVersionDownload(pending.version, pending.source, driveWindow);
           }} style={{display:'flex',flexDirection:'column',flexShrink:0,gap:'16px',width:'420px',maxWidth:'calc(100vw - 32px)',minWidth:'280px',maxHeight:'calc(100vh - 32px)',overflowY:'auto',boxSizing:'border-box',padding:'24px',background:'#fff',color:'#0f172a',border:'1px solid #e2e8f0',borderRadius:'16px',boxShadow:'0 24px 60px rgba(0,0,0,.28)',writingMode:'horizontal-tb',direction:'rtl'}}>
             <div>
-              <h2 id="download-name-title" style={{fontSize:'20px',fontWeight:700,lineHeight:1.35,margin:0,color:'#0f172a'}}>ڈاؤن لوڈ سے پہلے Apna naam likhein</h2>
-              <p style={{fontSize:'14px',lineHeight:1.5,margin:'8px 0 0',color:'#475569'}}>{apk.name} ڈاؤن لوڈ کرنے کے لیے نام درج کریں۔</p>
+              <h2 id="download-name-title" style={{fontSize:'20px',fontWeight:700,lineHeight:1.35,margin:0,color:'#0f172a'}}>Enter your name before downloading</h2>
+              <p style={{fontSize:'14px',lineHeight:1.5,margin:'8px 0 0',color:'#475569'}}>{apk.name} Enter your name to download this app.</p>
             </div>
-            <label style={{fontSize:'14px',fontWeight:600,color:'#0f172a'}} htmlFor="visitor-download-name">Aap ka naam</label>
-            <input id="visitor-download-name" autoFocus maxLength={80} value={visitorName} onChange={(event) => { setVisitorName(event.target.value); setNameError(''); }} placeholder="Apna naam likhein" style={{display:'block',width:'100%',minWidth:0,boxSizing:'border-box',padding:'12px',fontSize:'16px',color:'#0f172a',background:'#fff',border:'1px solid #cbd5e1',borderRadius:'8px'}} />
+            <label style={{fontSize:'14px',fontWeight:600,color:'#0f172a'}} htmlFor="visitor-download-name">Your name</label>
+            <input id="visitor-download-name" autoFocus maxLength={80} value={visitorName} onChange={(event) => { setVisitorName(event.target.value); setNameError(''); }} placeholder="Enter your name" style={{display:'block',width:'100%',minWidth:0,boxSizing:'border-box',padding:'12px',fontSize:'16px',color:'#0f172a',background:'#fff',border:'1px solid #cbd5e1',borderRadius:'8px'}} />
             {nameError && <p style={{fontSize:'13px',color:'#dc2626',margin:0}}>{nameError}</p>}
             <div style={{display:'flex',flexWrap:'wrap',gap:'8px',justifyContent:'flex-end'}}>
-              <button type="button" onClick={() => setPendingDownload(null)} style={{padding:'10px 16px',borderRadius:'8px',border:'1px solid #cbd5e1',background:'#fff',color:'#0f172a',fontSize:'14px',cursor:'pointer'}}>Cancel Karein</button>
-              <button type="submit" style={{padding:'10px 16px',borderRadius:'8px',border:0,background:'#2563eb',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer'}}>Aage barhein aur download karein</button>
+              <button type="button" onClick={() => setPendingDownload(null)} style={{padding:'10px 16px',borderRadius:'8px',border:'1px solid #cbd5e1',background:'#fff',color:'#0f172a',fontSize:'14px',cursor:'pointer'}}>Cancel</button>
+              <button type="submit" style={{padding:'10px 16px',borderRadius:'8px',border:0,background:'#2563eb',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer'}}>Continue to download</button>
             </div>
           </form>
         </div>,
