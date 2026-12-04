@@ -9,7 +9,7 @@ interface PublicShellProps {
   children: ReactNode;
   hideDesktopFooter?: boolean;
   mobileHeaderTitle?: string;
-  mobileWapasTo?: string;
+  mobileBackTo?: string;
   mobileRightAction?: ReactNode;
 }
 
@@ -17,7 +17,7 @@ export function PublicShell({
   children,
   hideDesktopFooter = false,
   mobileHeaderTitle,
-  mobileWapasTo,
+  mobileBackTo,
   mobileRightAction,
 }: PublicShellProps) {
   const location = useLocation();
@@ -50,7 +50,7 @@ export function PublicShell({
               {siteName}
             </span>
           </Link>
-          <nav aria-label="Asal Menu" className="flex items-center gap-lg">
+          <nav aria-label="Main Menu" className="flex items-center gap-lg">
             <Link
               to="/"
               className={`font-label text-label-lg transition-colors duration-state-change ${
@@ -65,7 +65,7 @@ export function PublicShell({
                 isRequest ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
               }`}
             >
-              APK Ki Darkhwast
+              Request an APK
             </Link>}
             <PwaInstallButton />
             <Link
@@ -81,16 +81,16 @@ export function PublicShell({
 
       {/* Mobile Top Bar */}
       <header className="md:hidden sticky top-0 z-30 bg-surface border-b border-border px-md py-3 flex items-center justify-between gap-sm">
-        {mobileWapasTo ? (
+        {mobileBackTo ? (
           <Link
-            to={mobileWapasTo}
+            to={mobileBackTo}
             className="flex items-center gap-sm text-text-primary hover:text-primary min-w-0"
           >
             <span aria-hidden="true" className="text-lg font-semibold leading-none">
               ←
             </span>
             <span className="font-headline text-title-md truncate">
-              {mobileHeaderTitle || 'Wapas'}
+              {mobileHeaderTitle || 'Back'}
             </span>
           </Link>
         ) : (
@@ -112,7 +112,7 @@ export function PublicShell({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? 'Menu Band Karein' : 'Menu Kholen'}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
             className="w-9 h-9 rounded-lg border border-border bg-surface hover:bg-surface-dim flex items-center justify-center text-text-primary cursor-pointer shrink-0"
           >
@@ -123,7 +123,7 @@ export function PublicShell({
       </header>
 
       {/* Mobile Slide-down Menu */}
-      {mobileMenuOpen && !mobileWapasTo && (
+      {mobileMenuOpen && !mobileBackTo && (
         <div className="md:hidden bg-surface border-b border-border px-md py-3 space-y-2 z-20">
           <Link
             to="/"
@@ -143,7 +143,7 @@ export function PublicShell({
                 : 'text-text-secondary hover:bg-surface-dim'
             }`}
           >
-            APK Ki Darkhwast
+            Request an APK
           </Link>}
           <div className="px-3 py-2"><PwaInstallButton /></div>
           <Link
@@ -176,7 +176,7 @@ export function PublicShell({
 
       {/* Mobile Fixed Bottom Navigation */}
       <nav
-        aria-label="Mobile Asal Menu"
+        aria-label="Mobile Main Menu"
         className={`md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-border grid ${showRequests ? 'grid-cols-3' : 'grid-cols-2'}`}
       >
         <Link
@@ -186,7 +186,7 @@ export function PublicShell({
           }`}
         >
           <Home size={20} aria-hidden="true" />
-          <span>Shuru</span>
+          <span>Home</span>
         </Link>
         {showRequests && <Link
           to="/request"
@@ -195,7 +195,7 @@ export function PublicShell({
           }`}
         >
           <PlusSquare size={20} aria-hidden="true" />
-          <span>APK Ki Darkhwast</span>
+          <span>Request an APK</span>
         </Link>}
         <Link
           to="/admin/login"
