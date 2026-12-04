@@ -12,7 +12,7 @@ import { Spinner } from '../../components/ui/Spinner';
 import { AiThinkingAdvisorModal } from '../../components/apk/AiThinkingAdvisorModal';
 import { formatDate, formatFileSize } from '../../utils/formatters';
 import { generateWhatsAppShareUrl } from '../../utils/whatsapp';
-import { buildGoogleDriveDownloadUrl } from '../../utils/apkRules';
+import { extractGoogleDriveFileId } from '../../utils/apkRules';
 
 export function ApkDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -63,6 +63,37 @@ export function ApkDetailPage() {
     versions.find((v) => v.is_latest) || apk?.latest_version || versions[0] || null;
 
   const triggerVersionDownload = (version: ApkVersion, source: 'file' | 'drive') => {
+    if (source === 'drive') {
+      // Open the Google Drive viewer directly in the original tap gesture.
+      // This avoids mobile popup blockers and lets the user press Drive's own Download button.
+      const rawUrl = version.drive_url || '';
+      const fileId = extractGoogleDriveFileId(rawUrl);
+      const driveViewUrl = fileId
+        ? `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view?usp=sharing`
+        : rawUrl;
+      if (!driveViewUrl) {
+        setError('This Google Drive link is missing. Please contact the administrator.');
+        return;
+      }
+      const opened = window.open(driveViewUrl, '_blank');
+      if (!opened) window.location.assign(driveViewUrl);
+
+      // Log the Drive handoff in the background; do not delay navigation on mobile.
+      if (apk) {
+        void recordApkDownload({
+          visitor_name: 'Google Drive visitor',
+          apk_id: apk.id,
+          version_id: version.id,
+          source: 'drive',
+        }).then(() => incrementDownloadCount(version.id))
+          .then((updated) => {
+            setApk((prev) => prev ? { ...prev, total_downloads: updated.total_downloads } : prev);
+            setVersions((prev) => prev.map((v) => v.id === version.id ? updated.version : v));
+          })
+          .catch(() => undefined);
+      }
+      return;
+    }
     setVisitorName('');
     setNameError('');
     setPendingDownload({ version, source });
@@ -105,17 +136,12 @@ export function ApkDetailPage() {
     }
 
     if (source === 'drive') {
-      // Use the direct download endpoint so users do not land on Drive's preview page.
-      // The Drive file must be shared as "Anyone with the link — Viewer".
-      const directDownloadUrl = buildGoogleDriveDownloadUrl(targetUrl) || targetUrl;
-      // Open the tab synchronously from the submit gesture. Mobile browsers block popups
-      // opened after awaited network requests, so navigate this already-open tab afterward.
-      if (driveWindow && !driveWindow.closed) {
-        driveWindow.location.href = directDownloadUrl;
-      } else {
-        // Popup blocked (common on mobile): continue in the current tab so the tap still works.
-        window.location.assign(directDownloadUrl);
-      }
+      const fileId = extractGoogleDriveFileId(targetUrl);
+      const driveViewUrl = fileId
+        ? `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view?usp=sharing`
+        : targetUrl;
+      if (driveWindow && !driveWindow.closed) driveWindow.location.href = driveViewUrl;
+      else window.location.assign(driveViewUrl);
     } else {
       const anchor = document.createElement('a');
       anchor.href = targetUrl;
