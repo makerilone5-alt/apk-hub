@@ -51,7 +51,7 @@ export function AdminLoginPage() {
             </span>
           </div>
           <div className="mt-sm">
-            <h1 className="font-headline text-headline-md text-text-primary">Admin Panel Login Karein</h1>
+            <h1 className="font-headline text-headline-md text-text-primary">Admin Panel Login</h1>
             <p className="font-body text-body-sm text-text-secondary mt-1">
               This area is restricted to administrators only.
             </p>
