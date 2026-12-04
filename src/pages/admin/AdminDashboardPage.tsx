@@ -78,7 +78,7 @@ export function AdminDashboardPage() {
             className="hidden md:inline-flex items-center gap-sm px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-on-primary font-label text-label-lg transition-colors duration-state-change"
           >
             <Plus size={18} aria-hidden="true" />
-            <span>APK Upload Karein</span>
+            <span>Upload APK</span>
           </Link>
         </div>
 
@@ -94,25 +94,25 @@ export function AdminDashboardPage() {
           aria-label="Overview stats"
         >
           <article className="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
-            <span className="font-label text-label-sm text-text-secondary">Kul APKs</span>
+            <span className="font-label text-label-sm text-text-secondary">Total APKs</span>
             <p className="font-headline text-headline-md md:text-headline-lg text-text-primary tabular-nums mt-1">
               {loading ? '—' : formatNumber(stats?.totalApks ?? 0)}
             </p>
           </article>
           <article className="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
-            <span className="font-label text-label-sm text-text-secondary">Kul Downloads</span>
+            <span className="font-label text-label-sm text-text-secondary">Total Downloads</span>
             <p className="font-headline text-headline-md md:text-headline-lg text-text-primary tabular-nums mt-1">
               {loading ? '—' : formatNumber(stats?.totalDownloads ?? 0)}
             </p>
           </article>
           <article className="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
-            <span className="font-label text-label-sm text-text-secondary">Baaki Darkhwastein</span>
+            <span className="font-label text-label-sm text-text-secondary">Baaki Requests</span>
             <p className="font-headline text-headline-md md:text-headline-lg text-primary tabular-nums mt-1">
               {loading ? '—' : formatNumber(stats?.pendingRequests ?? 0)}
             </p>
           </article>
           <article className="bg-surface border border-border rounded-xl p-md shadow-[0_2px_12px_rgba(0,0,0,0.07)]">
-            <span className="font-label text-label-sm text-text-secondary">Istemaal Shuda Storage</span>
+            <span className="font-label text-label-sm text-text-secondary">Storage Used</span>
             <p className="font-headline text-title-md md:text-headline-md text-text-primary tabular-nums mt-1">
               {loading ? '—' : `${stats?.storageUsedMb ?? 0} MB`}{' '}
               <span className="font-body text-label-sm md:text-body-sm text-text-muted font-normal">
@@ -132,7 +132,7 @@ export function AdminDashboardPage() {
               to="/admin/upload"
               className="md:hidden font-label text-label-sm text-primary"
             >
-              + Add Nayi
+              + Add New
             </Link>
           </div>
 
@@ -209,9 +209,9 @@ export function AdminDashboardPage() {
                       </td>
                       <td className="px-4 py-3">
                         {apk.is_published ? (
-                          <Badge variant="success">Shaya Shuda</Badge>
+                          <Badge variant="success">Published</Badge>
                         ) : (
-                          <Badge variant="neutral">Masooda</Badge>
+                          <Badge variant="neutral">Draft</Badge>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -261,9 +261,9 @@ export function AdminDashboardPage() {
                 </div>
                 <div className="flex items-center gap-xs shrink-0">
                   {apk.is_published ? (
-                    <Badge variant="success">Shaya Shuda</Badge>
+                    <Badge variant="success">Published</Badge>
                   ) : (
-                    <Badge variant="neutral">Masooda</Badge>
+                    <Badge variant="neutral">Draft</Badge>
                   )}
                   <Link
                     to={`/admin/apk/${apk.id}/edit`}
@@ -307,9 +307,9 @@ export function AdminDashboardPage() {
                   </span>
                 </div>
                 {req.status === 'new' ? (
-                  <Badge variant="primary">Nayi</Badge>
+                  <Badge variant="primary">New</Badge>
                 ) : (
-                  <Badge variant="neutral">Jaiza Liya Gaya</Badge>
+                  <Badge variant="neutral">Reviewed</Badge>
                 )}
               </div>
             ))}
