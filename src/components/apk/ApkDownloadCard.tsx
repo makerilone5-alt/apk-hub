@@ -32,13 +32,13 @@ export function ApkDownloadCard({
           </span>
         </div>
         <div>
-          <span className="block font-label text-label-sm text-text-secondary">File ka Size</span>
+          <span className="block font-label text-label-sm text-text-secondary">File Size</span>
           <span className="font-title text-body-sm md:text-title-md text-text-primary font-semibold tabular-nums">
             {formatFileSize(latestVersion?.file_size_mb)}
           </span>
         </div>
         <div>
-          <span className="block font-label text-label-sm text-text-secondary">Aakhri Update</span>
+          <span className="block font-label text-label-sm text-text-secondary">Last Updated</span>
           <span className="font-body text-body-sm text-text-primary tabular-nums">
             {formatDate(latestVersion?.release_date || apk.updated_at)}
           </span>
@@ -63,7 +63,7 @@ export function ApkDownloadCard({
             className="w-full inline-flex items-center justify-center gap-sm px-5 md:px-6 py-3 md:py-3.5 rounded-lg bg-accent-dark hover:bg-accent text-on-primary font-label text-label-lg transition-colors duration-state-change disabled:opacity-60 cursor-pointer"
           >
             <Download size={20} aria-hidden="true" />
-            <span>APK Download Karein</span>
+            <span>Download APK</span>
           </button>
         )}
 
@@ -79,7 +79,7 @@ export function ApkDownloadCard({
             }`}
           >
             <HardDrive size={20} className={hasFile ? 'text-primary' : ''} aria-hidden="true" />
-            <span>Google Drive se Download Karein</span>
+            <span>Download from Google Drive</span>
           </button>
         )}
 
@@ -89,7 +89,7 @@ export function ApkDownloadCard({
           className="w-full inline-flex items-center justify-center gap-sm px-5 md:px-6 py-2.5 md:py-3 rounded-lg bg-success-bg hover:bg-surface-container text-accent-dark font-label text-label-lg transition-colors duration-state-change cursor-pointer"
         >
           <Share2 size={20} aria-hidden="true" />
-          <span>WhatsApp par Share Karein</span>
+          <span>Share on WhatsApp</span>
         </button>
       </div>
 
