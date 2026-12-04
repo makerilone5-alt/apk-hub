@@ -26,7 +26,7 @@ declare global {
     };
   }
 }
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
+const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || '999374534784-dhvvr87noieosgeeg4nr8mbrj96teap1.apps.googleusercontent.com';
 export const DRIVE_SCOPES = [
   'openid', 'email', 'profile',
   'https://www.googleapis.com/auth/drive.readonly',
